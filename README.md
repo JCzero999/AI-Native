@@ -1,8 +1,8 @@
 # AI-Native
 
-个人方法论文档仓库。主线是一套写给"个人开发者 + AI 助手"协作开发全栈产品的可执行方法论——**AI-Native 个人全栈开发哲学**（乐高式解耦 + 文档驱动演进），当前版本 **V7.1**，V1–V7 的完整历史保留在 [`philosophy/history/`](philosophy/history/)。仓库里还放着 SSA 理论、抗折旧工作系统等文档，见[其他文档](#其他文档)。
+个人方法论文档仓库。主线是一套写给"个人开发者 + AI 助手"协作开发全栈产品的可执行方法论——**AI-Native 个人全栈开发哲学**（乐高式解耦 + 文档驱动演进），当前版本 **V7.1**，就在根目录的 [`latest/`](latest/)。V1–V7 的完整历史在 [`history/`](history/)。仓库里还放着 SSA 理论、抗折旧工作系统等文档，见[其他文档](#其他文档)。
 
-## 当前版本：V7.1
+## 当前版本：V7.1（`latest/`）
 
 一句话：用分流的执行协议替代重流程，让 AI 在结构清晰的项目里持续干活而不跑偏。
 
@@ -16,28 +16,28 @@ V7.1 相对 V7 的变化：把升维、Impeccable、神灯、Matt Pocock 等外�
 
 | 场景 | 入口 |
 |------|------|
-| 新项目 | [`一键启动提示词-新项目.md`](philosophy/v7.1/一键启动提示词-新项目.md) |
-| 重构已有项目 | [`一键启动提示词-重构项目.md`](philosophy/v7.1/一键启动提示词-重构项目.md) |
-| 复刻他人项目 | [`一键启动提示词-复刻项目.md`](philosophy/v7.1/一键启动提示词-复刻项目.md) |
+| 新项目 | [`一键启动提示词-新项目.md`](latest/一键启动提示词-新项目.md) |
+| 重构已有项目 | [`一键启动提示词-重构项目.md`](latest/一键启动提示词-重构项目.md) |
+| 复刻他人项目 | [`一键启动提示词-复刻项目.md`](latest/一键启动提示词-复刻项目.md) |
 
 推荐阅读顺序：
 
-1. [`skills/ai-native-philosophy/SKILL.md`](philosophy/v7.1/skills/ai-native-philosophy/SKILL.md) —— 最高约束
-2. [`精简启动手册_V7.1.md`](philosophy/v7.1/精简启动手册_V7.1.md) —— 日常入口
+1. [`latest/skills/ai-native-philosophy/SKILL.md`](latest/skills/ai-native-philosophy/SKILL.md) —— 最高约束
+2. [`latest/精简启动手册_V7.1.md`](latest/精简启动手册_V7.1.md) —— 日常入口
 3. 上面的场景提示词
-4. [`AI-Native_个人全栈开发哲学_V7.1.md`](philosophy/v7.1/AI-Native_个人全栈开发哲学_V7.1.md) —— 总论
+4. [`latest/AI-Native_个人全栈开发哲学_V7.1.md`](latest/AI-Native_个人全栈开发哲学_V7.1.md) —— 总论
 5. [`单Agent虚拟蜂群协作协议_优化落地版.md`](单Agent虚拟蜂群协作协议_优化落地版.md) —— 执行层专文
 
-外部 Skills 的安装地址汇总在 [`外部Skills安装地址速查.md`](philosophy/v7.1/外部Skills安装地址速查.md)。
+外部 Skills 的安装地址汇总在 [`latest/外部Skills安装地址速查.md`](latest/外部Skills安装地址速查.md)。
 
 ## 目录结构
 
 ```
 .
 ├── README.md
-├── philosophy/
-│   ├── v7.1/              # 当前版本
-│   └── history/           # V1–V7 历史版本（每个版本一个目录）
+├── AGENTS.md              # 给接手维护的 Agent 的操作说明
+├── latest/                # 当前版本（V7.1）
+├── history/               # V1–V7 历史版本，每个版本一个目录
 ├── SSA_理论文档_v1.md
 ├── SSA_理论文档_v2.md
 ├── 单Agent虚拟蜂群协作协议_优化落地版.md
@@ -49,20 +49,20 @@ V7.1 相对 V7 的变化：把升维、Impeccable、神灯、Matt Pocock 等外�
 
 | 版本 | 位置 | 要点 |
 |------|------|------|
-| V7.1 | [`philosophy/v7.1/`](philosophy/v7.1/) | 外部 Skills 官方安装地址写进 Skill / 手册 / 提示词 |
-| V7 | [`history/v7/`](philosophy/history/v7/) | 收敛版：Token 分流、单 Agent 虚拟蜂群执行层、文档状态变了才写、三入口 + 常驻 Skill |
-| V6.4 | [`history/v6.4/`](philosophy/history/v6.4/) | 三场景实操加固与自检 |
-| V6.3 | [`history/v6.3/`](philosophy/history/v6.3/) | 文档驱动、少形式主义 |
-| V6.2 | [`history/v6.2/`](philosophy/history/v6.2/) | 角色扩展纪律 + 弱模型防呆输出卡 |
-| V6.1 | [`history/v6.1/`](philosophy/history/v6.1/) | 把 Token 控制写成硬规则 |
-| V6 | [`history/v6/`](philosophy/history/v6/) | 角色扩展 + 三套场景提示词（新项目 / 重构 / 复刻） |
-| V5 | [`history/v5/`](philosophy/history/v5/) | 启动时主动给出外部 Skills 安装命令 |
-| V4 | [`history/v4/`](philosophy/history/v4/) | 理论常驻为项目内 Skill；需求澄清升级为苏格拉底多轮 |
-| V3 | [`history/v3/`](philosophy/history/v3/) | 乐高式解耦 + 文档驱动演进模型成型；傻瓜式一键启动手册 |
-| V2 | [`history/v2/`](philosophy/history/v2/) | 对抗式审查强化版，六条铁律 |
-| V1 | [`history/v1/`](philosophy/history/v1/) | 最早的两篇文档：理论指南 + 脚手架与开工指令集 |
+| V7.1 | [`latest/`](latest/) | 外部 Skills 官方安装地址写进 Skill / 手册 / 提示词（当前） |
+| V7 | [`history/v7/`](history/v7/) | 收敛版：Token 分流、单 Agent 虚拟蜂群执行层、文档状态变了才写、三入口 + 常驻 Skill |
+| V6.4 | [`history/v6.4/`](history/v6.4/) | 三场景实操加固与自检 |
+| V6.3 | [`history/v6.3/`](history/v6.3/) | 文档驱动、少形式主义 |
+| V6.2 | [`history/v6.2/`](history/v6.2/) | 角色扩展纪律 + 弱模型防呆输出卡 |
+| V6.1 | [`history/v6.1/`](history/v6.1/) | 把 Token 控制写成硬规则 |
+| V6 | [`history/v6/`](history/v6/) | 角色扩展 + 三套场景提示词（新项目 / 重构 / 复刻） |
+| V5 | [`history/v5/`](history/v5/) | 启动时主动给出外部 Skills 安装命令 |
+| V4 | [`history/v4/`](history/v4/) | 理论常驻为项目内 Skill；需求澄清升级为苏格拉底多轮 |
+| V3 | [`history/v3/`](history/v3/) | 乐高式解耦 + 文档驱动演进模型成型；傻瓜式一键启动手册 |
+| V2 | [`history/v2/`](history/v2/) | 对抗式审查强化版，六条铁律 |
+| V1 | [`history/v1/`](history/v1/) | 最早的两篇文档：理论指南 + 脚手架与开工指令集 |
 
-历史版本的组成和快照说明见 [`philosophy/history/README.md`](philosophy/history/README.md)。
+历史版本的组成和快照说明见 [`history/README.md`](history/README.md)。
 
 ## 其他文档
 
@@ -70,12 +70,40 @@ V7.1 相对 V7 的变化：把升维、Impeccable、神灯、Matt Pocock 等外�
 
 - [`SSA_理论文档_v2.md`](SSA_理论文档_v2.md) —— 自主主权智能体（SSA）的一般理论 v2：经济可行性、谱系持久性、选择漂移、自修改极限与可控性的统一框架。v2 是从自己的批判视角重建的分析理论，不是实现指南。
 - [`SSA_理论文档_v1.md`](SSA_理论文档_v1.md) —— v1：对《自主维持型智能体实现宪章》的审核与展开。
-- [`单Agent虚拟蜂群协作协议_优化落地版.md`](单Agent虚拟蜂群协作协议_优化落地版.md) —— 单 Agent 模拟四角色的执行协议，也是 V7.1 包的执行层专文。
+- [`单Agent虚拟蜂群协作协议_优化落地版.md`](单Agent虚拟蜂群协作协议_优化落地版.md) —— 单 Agent 模拟四角色的执行协议，也是 V7.1 的执行层专文。
 - [`抗折旧工作系统方法论.md`](抗折旧工作系统方法论.md) —— 与其追会过时的 AI 技巧，不如搭一套随 AI 变强而放大的目标、标准与协作边界。
 - [`药神：AI全链路创作_职场转型与教育落地实战手册_湫天整理.html`](药神：AI全链路创作_职场转型与教育落地实战手册_湫天整理.html) —— 一份浏览器直接打开的 HTML 实战手册。
 
-## 更新约定
+## 维护与交接
 
-- 新版本放在 `philosophy/` 下新建目录（如 `v7.2/`），不动历史目录。
-- 旧版本一旦被新版替代，整体移入 `philosophy/history/`。
-- 根目录只放当前版本之外的单篇文档；同一主题攒够几篇再考虑建目录。
+这一节是写给以后接手维护的 Agent 看的；仓库主人自己的用法很简单，写在最前面。
+
+### 仓库主人的工作方式
+
+- **有新想法就在本地仓库文件夹里新建一篇文档**，文件名和位置随手放（根目录就行）。不手动移动文件，不维护目录和索引，也不更新 README。
+- 可能在多台电脑上操作，所以所有东西都以 GitHub 上的这个仓库为准；本地只是 clone。
+- 仓库主人的产出会持续往这里推，不设固定节奏。哲学主线会一版一版更新（V7.2、V8……），其他主题（SSA、抗折旧等）可能随时成篇。
+
+### 接手 Agent 的职责
+
+1. **定期看一眼仓库里新增了什么。** 根目录出现新文件、`latest/` 或 `history/` 之外多出目录，先判断归属：
+   - 属于哲学的修订或新版本 → 按下面的版本流程处理；
+   - 属于已有主题（SSA、单 Agent、抗折旧）→ 暂时仍放根目录，等主题攒够几篇再建目录；
+   - 无法判断 → 保留原位，不要猜着删改，在提交说明里写明"待归类"。
+2. **整理后更新索引。** 动了结构或加了新文档，就顺手更新根 README 的目录树和相关表格；`history/README.md` 只在历史版本增减时更新。
+3. **提交并推送。** 一次整理一个提交，提交说明写清楚移动/新增了什么。推送前确认没有把密钥、附件、临时文件带上去。
+4. **不删东西。** 删除文件或目录前必须问仓库主人；历史版本目录只增不删，也不改写内容（快照就是快照）。重复文件只在内容完全一致时可以去掉，并在提交说明里写明依据。
+
+### 版本更新流程
+
+1. 新版本先对照 `latest/` 现有包的结构补齐（主文档、精简启动手册、三套提示词、`skills/`、外部 Skills 速查），文件命名沿用旧版规律，只改版本号。
+2. 用 `git mv latest history/v<旧版本号>` 把上一版整体挪进历史。
+3. 新版本放进 `latest/`。
+4. 更新根 README 的"当前版本"段落、快速开始链接和版本历史表；在 `history/README.md` 的表格里加上旧版本一行。
+5. 提交推送。一次版本更新一个提交，提交说明写清版本号和该版变化。
+
+### 约定
+
+- `latest/` 永远只放当前版本，不放草稿和过程文件。
+- 过程性草案、评审记录跟着版本快照走，不单独建目录堆在根目录。
+- 文档内链接用相对路径，改了目录结构要连带检查根 README 和各版本 README 里的链接。
