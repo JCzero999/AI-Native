@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="《AI 全链路创作、能力演进与教育落地实战手册》独立离线学习手册：将 16 页近 4 小时一线深水区探讨重组为 8 章系统框架，涵盖视频创作半自动化流水线与草稿箱防线、硬件算力真相、设计师与 Skill 进化大辩论、AI 教育进校与布鲁姆高阶能力跃迁。含 2 张 SVG 架构图、离线规划台、18 题与 12 记忆卡。湫天整理，微信号 qiushengi。">
+<title>AI 全链路创作、能力演进与教育落地实战手册｜湫天整理</title>
+<style>
+:root{
+  --bg:#F5F8FC;
+  --card:#FFFFFF;
+  --line:#E2E9F2;
+  --ink:#16303D;
+  --ink2:#4A5C6B;
+  --ink3:#7E90A0;
+  --brand:#2E6BE6;
+  --brand-bg:#EAF1FE;
+  --brand-line:#C6D8FB;
+  --teal:#0E8A7D;
+  --teal-bg:#E7F7F4;
+  --sun:#E08A22;
+  --sun-bg:#FDF3E4;
+  --berry:#C7465F;
+  --berry-bg:#FDECEF;
+  --violet:#6C4FD4;
+  --violet-bg:#F2EFFD;
+  --navw:264px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  font-size:16.5px;line-height:1.84;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid #8AB0F8;outline-offset:3px;
+}
+p{overflow-wrap:anywhere}
+strong{color:var(--ink)}
+::selection{background:#CADBFF;color:#16303D}
+
+.progress{
+  position:fixed;left:0;top:0;width:0;height:4px;
+  background:linear-gradient(90deg,#2E6BE6,#0E8A7D,#E08A22);
+  z-index:99;transition:width .08s linear;
+}
+.layout{
+  max-width:1520px;display:flex;align-items:flex-start;gap:32px;
+  margin:0 auto;padding:0 32px 92px;
+}
+.side{
+  width:var(--navw);flex:0 0 var(--navw);position:sticky;top:0;height:100vh;
+  overflow-y:auto;padding:28px 4px 26px 0;
+  scrollbar-width:thin;scrollbar-color:#CDD7E5 transparent;
+}
+.side-head{padding:0 12px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.side-logo{font-size:11px;font-weight:850;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
+.side-name{font-size:16.8px;font-weight:850;margin-top:8px;line-height:1.48;color:var(--ink)}
+.side nav a{
+  display:block;padding:7.5px 12px;border-left:3px solid transparent;
+  color:var(--ink2);font-size:13.4px;line-height:1.48;border-radius:9px;
+  transition:.13s;margin:1px 0;
+}
+.side nav a:hover{background:#fff;text-decoration:none;color:var(--brand)}
+.side nav a.active{border-left-color:var(--brand);background:var(--brand-bg);color:var(--brand);font-weight:850}
+.side .grp{margin:18px 0 6px;padding:0 12px;font-size:11px;letter-spacing:.1em;font-weight:850;color:var(--ink3)}
+.side-foot{
+  font-size:12px;color:var(--ink3);border-top:1px solid var(--line);
+  margin:20px 12px 0;padding-top:14px;line-height:1.8;
+}
+
+.contact-line{
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:max-content;max-width:100%;
+  padding:7px 11px;border:1px solid var(--brand-line);border-radius:9px;
+  background:var(--brand-bg);color:var(--ink2);font-size:12.5px;line-height:1.5;
+}
+.contact-line span{color:var(--ink2)}
+.contact-line strong{color:var(--brand);font-weight:900;letter-spacing:.035em}
+.side-contact{margin-top:12px;font-size:12px}
+.hero-contact{margin-top:16px}
+.footer-contact{margin:10px auto 12px;justify-content:center}
+
+.main{min-width:0;flex:1;max-width:1120px;padding-top:26px}
+.top-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.eyebrow{color:var(--ink3);font-size:12px;letter-spacing:.09em;font-weight:800}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.toolbtn{
+  background:#fff;color:var(--ink2);border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;font-weight:750;font-size:13px;line-height:1.35;
+}
+.toolbtn:hover{border-color:var(--brand-line);color:var(--brand)}
+.toolbtn:disabled{opacity:.48;cursor:default}
+
+.primary,.ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 16px;border-radius:10px;font-weight:850;font-size:14px;
+  line-height:1.4;text-decoration:none;min-height:41px;
+}
+.primary{background:var(--brand);color:#fff;border:1px solid var(--brand)}
+.primary:hover{background:#245CCD;color:#fff;text-decoration:none}
+.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand-line)}
+.ghost:hover{background:var(--brand-bg);text-decoration:none}
+
+.hero{
+  background:linear-gradient(122deg,#EAF3FF 0%,#EAF9F4 52%,#FFF6EB 100%);
+  border:1px solid var(--line);border-radius:24px;padding:42px 44px 36px;
+  position:relative;overflow:hidden;margin-bottom:22px;
+}
+.hero:after{
+  content:'';width:270px;height:270px;position:absolute;
+  border:36px solid rgba(14,138,125,.055);border-radius:50%;
+  right:-128px;top:-155px;pointer-events:none;
+}
+.kicker{
+  display:inline-flex;background:#fff;color:var(--teal);border:1px solid #BFE3DD;
+  border-radius:999px;padding:5px 13px;font-size:12px;font-weight:850;letter-spacing:.035em;
+}
+.hero h1{
+  font-weight:900;font-size:37px;line-height:1.32;letter-spacing:-.6px;
+  margin:18px 0 9px;max-width:890px;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .sub{font-size:19.5px;color:#284860;font-weight:800;margin:8px 0}
+.hero .lead{font-size:16.2px;color:var(--ink2);line-height:1.85;max-width:830px;margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{background:#fff;color:var(--ink2);border:1px solid #E7EDF5;border-radius:999px;font-size:13px;padding:6px 12px}
+.chip b{color:var(--ink)}
+.hero-bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+
+.article-topnote{
+  color:var(--ink2);background:#fff;border:1px dashed #D5E1EE;border-radius:13px;
+  padding:16px 20px;font-size:14px;line-height:1.8;margin-bottom:30px;
+}
+
+section{margin:0 0 46px;scroll-margin-top:20px}
+.sec-h{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:0 0 11px}
+.sec-n{
+  font-weight:850;color:#fff;background:var(--brand);
+  padding:5px 10px;border-radius:8px;font-size:12px;letter-spacing:.03em;
+}
+.sec-h h2{font-size:25px;font-weight:850;letter-spacing:-.26px;line-height:1.45;margin:0}
+.sec-desc{
+  border-left:4px solid var(--brand-line);padding-left:15px;
+  color:var(--ink2);font-size:15.8px;line-height:1.82;margin:0 0 20px;
+}
+.mini{font-size:12px;letter-spacing:.08em;font-weight:850;color:var(--ink3);margin-bottom:4px}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:25px 28px;margin-bottom:16px;min-width:0;
+}
+.card.b{border-top:4px solid var(--brand)}
+.card.t{border-top:4px solid var(--teal);background:linear-gradient(180deg,#F7FDFC,#fff)}
+.card.s{border-top:4px solid var(--sun);background:linear-gradient(180deg,#FFFDF8,#fff)}
+.card.v{border-top:4px solid var(--violet);background:linear-gradient(180deg,#FAF8FF,#fff)}
+.card.r{border-top:4px solid var(--berry);background:linear-gradient(180deg,#FFFAFB,#fff)}
+
+.card h3{
+  display:flex;gap:10px;align-items:center;font-weight:850;
+  font-size:18.5px;line-height:1.52;margin:0 0 11px;
+}
+.ico{
+  flex:0 0 31px;width:31px;height:31px;border-radius:9px;
+  background:var(--brand);color:#fff;display:grid;place-items:center;
+  font-size:13.5px;font-weight:900;
+}
+.card.t .ico{background:var(--teal)}
+.card.s .ico{background:var(--sun)}
+.card.v .ico{background:var(--violet)}
+.card.r .ico{background:var(--berry)}
+.card p{color:var(--ink2);margin:8px 0 12px;line-height:1.84;font-size:15.8px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:8px 0 10px;padding-left:20px;color:var(--ink2);font-size:15.5px}
+.card li{margin-bottom:6px}
+.card li::marker{color:var(--brand)}
+
+.grid2,.grid3,.grid4{display:grid;gap:15px;margin-bottom:16px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid2>.card,.grid3>.card,.grid4>.card{margin:0}
+.grid3>.card,.grid4>.card{padding:21px}
+.guide-card .mini{color:var(--brand)}
+.guide-card p{font-size:15.2px}
+
+.stat-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:15px;padding:19px 20px}
+.stat-card.t{border-top-color:var(--teal)}
+.stat-card.s{border-top-color:var(--sun)}
+.stat-card.v{border-top-color:var(--violet)}
+.stat-num{font-size:25px;font-weight:900;color:var(--brand);line-height:1.25;letter-spacing:-.4px}
+.stat-card.t .stat-num{color:var(--teal)}
+.stat-card.s .stat-num{color:var(--sun)}
+.stat-card.v .stat-num{color:var(--violet)}
+.stat-label{font-size:14px;font-weight:850;color:var(--ink);margin:5px 0 4px}
+.stat-sub{font-size:12.5px;color:var(--ink3);line-height:1.6}
+
+.bx{border-radius:14px;padding:16px 20px;margin:15px 0;line-height:1.82;font-size:15.2px}
+.bx .t{display:block;font-size:13px;font-weight:850;margin-bottom:4px}
+.bx.note{background:var(--brand-bg);border:1px solid var(--brand-line);color:#234F9F}
+.bx.note .t{color:var(--brand)}
+.bx.tip{background:var(--teal-bg);border:1px solid #C2E5DF;color:#1F5E57}
+.bx.tip .t{color:var(--teal)}
+.bx.warn{background:var(--berry-bg);border:1px solid #F3CDD4;color:#8E4050}
+.bx.warn .t{color:var(--berry)}
+.bx.sun{background:var(--sun-bg);border:1px solid #F4DFBB;color:#8B5B1B}
+.bx.sun .t{color:#B86F16}
+
+.reason-diagram{background:#fff;border:1px solid #D7E5F3;border-radius:16px;padding:22px;margin:18px 0}
+.reason-title{font-size:16px;font-weight:850;color:#24445F;margin:0 0 16px}
+.reason-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.reason-step{
+  display:flex;flex-direction:column;gap:7px;position:relative;
+  background:#F7FAFF;border:1px solid #D8E5FA;border-radius:12px;padding:15px 13px;min-width:0;
+}
+.reason-step:nth-child(2){background:#F5FCFB;border-color:#C7E8E3}
+.reason-step:nth-child(3){background:#FAF8FF;border-color:#DFD6F8}
+.reason-step:nth-child(4){background:#FFFBF5;border-color:#F4E1BF}
+.reason-step:not(:last-child):after{
+  content:'→';font-size:20px;font-weight:850;position:absolute;
+  top:43%;right:-17px;color:#91A6C2;z-index:1;
+}
+.reason-step .reason-id{color:var(--brand);font-size:12px;font-weight:900}
+.reason-step strong{font-size:15px;line-height:1.5}
+.reason-step small{font-size:13px;line-height:1.68;color:var(--ink2)}
+figure{margin:0}
+figure figcaption{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:14px;line-height:1.65}
+
+.two-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.compare{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+.compare.bad{border-top:4px solid var(--berry);background:linear-gradient(180deg,#FFFAFB,#fff)}
+.compare.good{border-top:4px solid var(--teal);background:linear-gradient(180deg,#F7FDFC,#fff)}
+.compare .tag{font-size:12px;color:var(--ink3);font-weight:850}
+.compare.bad .tag{color:var(--berry)}
+.compare.good .tag{color:var(--teal)}
+.compare h3{margin:8px 0;font-size:18px}
+.compare p{font-size:15.5px;color:var(--ink2);margin:0 0 8px}
+.compare p:last-child{margin-bottom:0}
+
+.debate{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:24px 26px;margin-bottom:16px;
+}
+.debate-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.debate-badge{
+  background:var(--violet-bg);color:var(--violet);border:1px solid #DCD2F8;
+  border-radius:8px;padding:4px 10px;font-size:12px;font-weight:850;
+}
+.debate-head h3{margin:0;font-size:18.5px;font-weight:850}
+.debate-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.debate-q,.debate-a{border-radius:13px;padding:16px 18px;font-size:15px;line-height:1.78}
+.debate-q{background:#FFF8F9;border:1px solid #F3D5DC;color:var(--ink2)}
+.debate-q b{display:block;color:var(--berry);font-size:13px;margin-bottom:6px}
+.debate-a{background:#F5F9FF;border:1px solid #D3E3FA;color:var(--ink2)}
+.debate-a b{display:block;color:var(--brand);font-size:13px;margin-bottom:6px}
+.debate-take{
+  background:var(--teal-bg);border:1px solid #C2E5DF;border-radius:12px;
+  padding:13px 16px;font-size:14.8px;color:#1F5E57;
+}
+
+.tbl-wrap{overflow:auto;border:1px solid var(--line);background:#fff;border-radius:13px;max-width:100%;margin:14px 0}
+.tbl-wrap table{border-collapse:collapse;width:100%;min-width:650px;font-size:14.5px;line-height:1.75}
+.tbl-wrap th,.tbl-wrap td{text-align:left;padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.tbl-wrap th{font-size:13.8px;background:#EFF4FB;color:var(--ink);font-weight:850}
+.tbl-wrap td{color:var(--ink2)}
+.tbl-wrap tr:last-child td{border-bottom:0}
+
+.steps{counter-reset:step;margin:14px 0 0}
+.step{counter-increment:step;border-left:2px dashed var(--brand-line);margin-left:16px;padding:0 0 18px 32px;position:relative}
+.step:last-child{border-color:transparent;padding-bottom:0}
+.step:before{
+  content:counter(step);position:absolute;width:30px;height:30px;left:-16px;top:0;
+  display:grid;place-items:center;color:#fff;background:var(--brand);
+  font-size:13px;font-weight:900;border-radius:50%;box-shadow:0 0 0 4px #fff;
+}
+.step .st{font-weight:850;font-size:15.8px;color:var(--ink)}
+.step p{margin:5px 0 0;font-size:15px;color:var(--ink2)}
+
+.atlas{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;margin:17px 0}
+.atlas-eyebrow{color:var(--teal);font-size:12px;letter-spacing:.08em;font-weight:850;margin-bottom:12px}
+.atlas-svg{display:block;width:100%;height:auto}
+.atlas-note{text-align:center;color:var(--ink3);font-size:12px;margin-top:10px}
+.atlas-stack{display:none}
+.atlas-stack a{border:1px solid var(--line);padding:12px;border-radius:12px;background:#fff;text-decoration:none}
+.atlas-stack a b{display:block;font-size:15px;color:var(--ink)}
+.atlas-stack a small{color:var(--ink2);font-size:12.5px}
+.atlas-bottom{
+  background:#F4F8FE;border:1px solid #D8E6F7;border-radius:13px;
+  padding:15px 19px;font-size:15.3px;color:var(--ink2);margin-top:14px;
+}
+
+.atom-card{background:#F8FBFF;border:1px solid #D7E6F7;border-radius:13px;padding:14px 19px;margin:14px 0}
+.atom-head{color:var(--brand);font-weight:850;font-size:12px;margin-bottom:10px;letter-spacing:.05em}
+.atom-card>div:not(.atom-head){
+  display:grid;grid-template-columns:150px 1fr;gap:12px;
+  padding:9px 0;border-top:1px dashed #D8E4F0;font-size:15px;
+}
+.atom-card b{color:var(--ink)}
+.atom-card span{color:var(--ink2)}
+
+.learn-more{
+  background:#F8FBFF;border:1px solid #DCE8F6;border-radius:19px;
+  padding:24px;margin:18px 0;overflow:hidden;
+}
+.learn-head{margin-bottom:14px}
+.learn-tag{
+  display:inline-block;color:var(--brand);background:var(--brand-bg);
+  font-size:11.5px;font-weight:850;border-radius:8px;padding:4px 10px;
+}
+.learn-head h3{margin:9px 0 3px;font-size:18.5px}
+.learn-head p{font-size:15px;color:var(--ink2);margin:0}
+.learn-more>.why{font-size:15.8px;line-height:1.85;color:var(--ink2)}
+
+.selfcheck{background:#fff;border:1px solid #D7E3F2;border-radius:13px;margin:16px 0 0;overflow:hidden}
+.selfcheck summary{
+  display:flex;align-items:flex-start;gap:8px;padding:15px 16px;
+  cursor:pointer;list-style:none;color:var(--ink);font-size:15px;line-height:1.65;
+}
+.selfcheck summary::-webkit-details-marker{display:none}
+.selfcheck summary .dot{
+  border-radius:50%;height:23px;min-width:23px;background:var(--brand-bg);
+  color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:900;
+}
+.selfcheck summary b{flex:0 0 auto}
+.expand-tip{margin-left:auto;color:var(--brand);font-size:12px;flex:0 0 auto;font-weight:750}
+.selfcheck[open] .expand-tip{display:none}
+.selfcheck-a{
+  padding:16px 20px;border-top:1px solid var(--line);
+  color:var(--ink2);background:#F9FCFF;font-size:15.3px;line-height:1.8;
+}
+
+.reading-done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.reading-done label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:750;cursor:pointer}
+.reading-done input{width:18px;height:18px;accent-color:var(--teal)}
+.reading-done span{font-size:12px;color:var(--ink3)}
+
+.chapter-next{
+  border-top:1px dashed #DCE6F2;padding:15px 6px 0;margin-top:20px;
+  display:flex;justify-content:space-between;gap:8px;color:var(--ink3);font-size:13px;
+}
+.chapter-next a{font-weight:850}
+
+.learn-status{
+  background:#fff;border:1px solid var(--line);border-radius:15px;
+  padding:15px 18px;margin:17px 0;display:flex;align-items:center;gap:15px;flex-wrap:wrap;
+}
+.learn-status>div{min-width:125px;padding-right:17px;border-right:1px solid var(--line)}
+.learn-status>div:last-of-type{border-right:0}
+.learn-status>div span{font-size:12px;color:var(--ink3);display:block}
+.learn-status>div b{font-size:16px;color:var(--ink)}
+.learn-status>a{margin-left:auto}
+
+.factlevel{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
+.factlevel>div{border:1px solid var(--line);background:#fff;border-top:4px solid var(--teal);padding:18px;border-radius:14px}
+.factlevel>div:nth-child(2){border-top-color:var(--sun)}
+.factlevel>div:nth-child(3){border-top-color:var(--berry)}
+.factlevel strong{display:block;margin-bottom:6px;font-size:16.5px}
+.factlevel span{display:block;color:var(--ink2);font-size:14.6px;line-height:1.75}
+.factlevel small{color:var(--ink3);display:block;font-size:12px;margin-top:9px}
+
+.search-area{
+  display:flex;align-items:center;gap:9px;background:#fff;
+  border:1px solid var(--line);border-radius:13px;padding:9px 13px;margin:13px 0 0;
+}
+.search-area label{color:var(--ink3);font-size:14px;font-weight:750;white-space:nowrap}
+.search-area input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:15px;color:var(--ink)}
+.search-area button{border:0;background:#F0F4FB;color:var(--ink2);border-radius:7px;font-size:12px;padding:5px 10px}
+.search-result{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:8px}
+.search-result.visible{display:block}
+.search-result a{display:block;padding:7px 9px;border-radius:8px;font-size:14px}
+.search-result a:hover{background:var(--brand-bg);text-decoration:none}
+.search-result span{display:block;font-size:12px;color:var(--ink3)}
+
+.workspace{border:1px solid #C6D8FB;background:#fff;border-radius:19px;padding:26px}
+.workspace h3{font-size:20px;margin:0 0 6px}
+.workspace>p{font-size:15px;color:var(--ink2);margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label{display:block;font-size:14px;font-weight:850;margin-bottom:4px;color:var(--ink)}
+.field small{display:block;font-size:12px;color:var(--ink3);line-height:1.6;margin:0 0 8px}
+.field textarea{
+  width:100%;min-height:86px;resize:vertical;background:#FCFDFE;
+  border:1px solid #CED8E4;border-radius:11px;padding:11px 13px;
+  color:var(--ink);font-size:14.8px;line-height:1.68;
+}
+.field textarea:focus{border-color:var(--brand);outline:0;box-shadow:0 0 0 3px #EAF1FE}
+.workspace-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.workspace-result{
+  display:none;white-space:pre-wrap;overflow-wrap:anywhere;background:#F7FAFF;
+  border:1px solid #D6E4FB;border-radius:13px;padding:18px;color:var(--ink);
+  font-size:14px;line-height:1.85;margin-top:17px;max-height:520px;overflow:auto;
+}
+.workspace-result.visible{display:block}
+.assist{font-size:12.5px;color:var(--ink3);margin-top:12px}
+
+.exam-shell,.flash-area{background:#fff;border:1px solid #D8E5F4;border-radius:20px;padding:24px}
+.exam-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.exam-top h3{font-size:20px;margin:5px 0}
+.exam-top p{font-size:14px;color:var(--ink2);margin:0}
+.exam-score{
+  text-align:center;flex-shrink:0;background:var(--brand-bg);
+  border:1px solid var(--brand-line);border-radius:13px;padding:10px 18px;
+}
+.exam-score strong{display:block;font-size:22px;color:var(--brand)}
+.exam-score small{font-size:11px;color:var(--ink2)}
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 13px}
+.mode-tab{
+  padding:8px 12px;border:1px solid var(--line);border-radius:9px;
+  background:#F8FAFD;color:var(--ink2);font-size:13px;font-weight:800;
+}
+.mode-tab.active{background:var(--brand-bg);border-color:var(--brand-line);color:var(--brand)}
+.mode-tab small{font-size:11px;color:var(--ink3);margin-left:4px}
+.exam-bar{height:7px;border-radius:10px;background:#EDF2FB;margin:0 0 18px;overflow:hidden}
+.exam-bar>div{height:100%;width:0;background:var(--brand);transition:width .16s}
+.quiz-card{border:1px solid var(--line);background:#FBFCFE;border-radius:16px;padding:21px}
+.quiz-kicker{font-size:12px;font-weight:850;color:var(--brand)}
+.quiz-card h3{font-size:18.5px;margin:7px 0 15px;line-height:1.65}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;
+  border:1px solid #DCE6F2;background:#fff;color:var(--ink2);
+  border-radius:11px;padding:12px 14px;font-size:15px;line-height:1.6;
+}
+.quiz-option:hover:not(:disabled){border-color:#96B7EA;background:#F7FAFF}
+.quiz-option:disabled{opacity:1;cursor:default}
+.quiz-option.correct{border-color:#89C9BE;background:#EEF9F7;color:#1D5C54}
+.quiz-option.wrong{border-color:#E6A1B0;background:#FFF5F7;color:#994157}
+.quiz-letter{
+  flex:0 0 26px;width:26px;height:26px;display:grid;place-items:center;
+  background:#E9F1FC;color:var(--brand);border-radius:7px;font-size:12px;font-weight:850;
+}
+.quiz-feedback{display:none;margin-top:15px;padding:14px 18px;border-radius:12px;font-size:14.5px;line-height:1.8}
+.quiz-feedback.visible{display:block}
+.quiz-feedback.good{background:#EEF9F7;border:1px solid #B5DFD7;color:#1E5951}
+.quiz-feedback.bad{background:#FFF6F7;border:1px solid #EFC6CD;color:#873549}
+.quiz-feedback strong{display:block;margin-bottom:4px}
+.quiz-feedback .source-line{display:block;color:var(--ink3);font-size:12px;margin-top:8px}
+.quiz-navigation{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.quiz-navigation span{font-size:13px;color:var(--ink3)}
+.exam-note{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;color:var(--ink3);font-size:12.5px}
+
+.flash-tools,.flash-nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.flash-tools .toolbtn{margin-left:auto}
+.flash-tools .thin{font-size:13px;color:var(--ink3)}
+.pill{
+  font-size:12px;padding:5px 11px;background:var(--brand-bg);
+  border:1px solid var(--brand-line);color:var(--brand);border-radius:8px;font-weight:850;
+}
+.flashcard{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;gap:12px;width:100%;min-height:220px;
+  background:linear-gradient(135deg,#EFF5FF,#fff);border:1px solid #C9DAF4;
+  border-radius:17px;margin:17px 0;padding:28px;color:var(--ink);
+}
+.flashcard:hover{border-color:#7CA3EE}
+.flashcard.flipped{background:linear-gradient(135deg,#EAF8F5,#fff);border-color:#B1DDD4}
+.flashcard small{font-size:12px;color:var(--brand);font-weight:850}
+.flashcard.flipped small{color:var(--teal)}
+.flashcard strong{font-size:20px;font-weight:850;line-height:1.72;max-width:760px}
+.flashcard span{font-size:12px;color:var(--ink3)}
+.flash-nav{justify-content:space-between}
+
+.cheat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cheat>div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px}
+.cheat b{display:block;font-size:15.2px;margin-bottom:6px;color:var(--ink)}
+.cheat p{color:var(--ink2);font-size:14.4px;margin:0;line-height:1.78}
+
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.gloss>div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+.gloss b{color:var(--brand);font-size:15px}
+.gloss p{font-size:14.2px;line-height:1.76;color:var(--ink2);margin:5px 0 0}
+
+.footer{border-top:1px solid var(--line);padding:26px 0 12px;text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.85}
+.backtop{
+  position:fixed;right:24px;bottom:24px;display:grid;place-items:center;
+  width:44px;height:44px;background:var(--brand);border:0;border-radius:50%;
+  color:#fff;font-weight:850;font-size:18px;box-shadow:0 8px 22px rgba(46,107,230,.23);
+  z-index:35;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.mobilebtn{display:none}
+.mobile-panel{display:none}
+
+@media(max-width:1180px){
+  .layout{gap:18px;padding:0 20px 65px}
+  .side{width:220px;flex-basis:220px}
+  .hero h1{font-size:33px}
+  .reason-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reason-step:nth-child(2):after{display:none}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:880px){
+  .side{display:none}
+  .layout{display:block;padding:0 16px 75px}
+  .main{padding-top:15px;max-width:100%}
+  .mobilebtn{display:inline-block}
+  .mobile-panel{
+    display:none;position:fixed;top:62px;left:12px;right:12px;bottom:16px;
+    z-index:60;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 18px 55px rgba(22,48,61,.18);padding:15px;overflow-y:auto;
+  }
+  .mobile-panel.open{display:block}
+  .mobile-panel a{display:block;padding:9px;color:var(--ink2);border-bottom:1px solid #EFF2F6;font-size:15px}
+  .mobile-panel .grp{font-size:12px;color:var(--ink3);font-weight:850;margin:16px 7px 3px}
+  .hero{padding:32px 26px}
+  .hero h1{font-size:30px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .atlas-svg{display:none}
+  .atlas-stack{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .atlas-note{display:none}
+}
+@media(max-width:600px){
+  body{font-size:15.5px}
+  .layout{padding-left:12px;padding-right:12px}
+  .hero{border-radius:18px;padding:25px 20px}
+  .hero h1{font-size:25px}
+  .hero .sub{font-size:17.5px}
+  .hero .lead{font-size:15.5px}
+  .sec-h h2{font-size:21px}
+  .grid2,.grid3,.grid4,.two-compare,.debate-grid,.factlevel,.cheat,.gloss,.fields,.atlas-stack{grid-template-columns:1fr}
+  .card,.grid3>.card,.grid4>.card,.debate{padding:19px 18px}
+  .reason-chain{grid-template-columns:1fr;gap:16px}
+  .reason-step:not(:last-child):after,.reason-step:nth-child(2):after{
+    content:'↓';top:auto;right:50%;bottom:-21px;transform:translateX(50%);display:block;
+  }
+  .atom-card>div:not(.atom-head){grid-template-columns:1fr;gap:3px}
+  .learn-status>div{min-width:95px;padding-right:10px;border:0}
+  .learn-status>a{margin-left:0}
+  .tbl-wrap:before{
+    content:'表格可左右滑动查看完整内容 →';display:block;position:sticky;left:0;
+    width:max-content;padding:6px 12px;background:#F6F9FD;color:#64809D;font-size:11px;font-weight:850;
+  }
+}
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10.5pt}
+  .layout{display:block;max-width:100%;padding:0}
+  .side,.top-actions,.backtop,.progress,.mobile-panel,.workspace-tools,.mode-tabs,.quiz-navigation,.flash-tools,.flash-nav,.search-area,.search-result,.reading-done{display:none!important}
+  .main{max-width:100%;padding:0}
+  .hero{background:#fff;border:1px solid #ddd}
+  .card,.reason-diagram,.debate,.stat-card{break-inside:avoid}
+  .sec-h{break-after:avoid}
+  .atlas-svg{display:block}
+  .atlas-stack{display:none}
+  .selfcheck:not([open]) .selfcheck-a{display:block!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="layout">
+
+<aside class="side" aria-label="章节目录">
+  <div class="side-head">
+    <div class="side-logo">AI PRACTICE · DEEP DIVE</div>
+    <div class="side-name">AI 全链路创作、<br>能力演进与教育落地</div>
+    <div class="contact-line side-contact"><span>湫天整理 · 微信：</span><strong>qiushengi</strong></div>
+  </div>
+  <nav id="toc">
+    <div class="grp">入门 · 零背景速通</div>
+    <a href="#readguide">阅读引导 · 四大场次脉络</a>
+    <a href="#atlas">全景总图 · 三重深水区地图</a>
+    <div class="grp">第一部分 · 视频创作自动化</div>
+    <a href="#ch1">01 · 全链路工作台与“草稿箱防线”</a>
+    <a href="#ch2">02 · 算力硬件真相与退潮复盘</a>
+    <div class="grp">第二部分 · 岗位与 Skill 演进</div>
+    <a href="#ch3">03 · 设计师会消失吗？纯技能转型路</a>
+    <a href="#ch4">04 · Skill 终局之辩：外挂与判断力</a>
+    <div class="grp">第三部分 · AI + 教育深水区</div>
+    <a href="#ch5">05 · AI 进校困局：公办 vs 私立路径</a>
+    <a href="#ch6">06 · 教工具 vs 教能力：商业模式拆解</a>
+    <a href="#ch7">07 · 教育本质：三角分工与布鲁姆跃迁</a>
+    <div class="grp">第四部分 · 理性边界与工具</div>
+    <a href="#ch8">08 · 事实分层与合规避坑清单</a>
+    <a href="#workbench">实操 · AI 落地三合一规划卡</a>
+    <a href="#exam">训练 · 18 道分层理解题</a>
+    <a href="#memory">记忆 · 12 张翻转复述卡</a>
+    <a href="#cheat">一页速查</a>
+    <a href="#glossary">零基础通俗词表</a>
+  </nav>
+  <div class="side-foot">
+    湫天整理 · 微信号：qiushengi<br>
+    8 章重构 + 18 题 + 12 记忆卡<br>
+    单文件离线可用 · 本地存进度<br>
+    已完成结构重组与严格合规净化
+  </div>
+</aside>
+
+<main id="top" class="main">
+  <div class="top-actions">
+    <span class="eyebrow">离线实战手册 / AIGC VIDEO WORKFLOW × SKILL EVOLUTION × AI EDUCATION</span>
+    <div class="toolbar">
+      <button type="button" id="navBtn" class="toolbtn mobilebtn" aria-controls="mobileNav" aria-expanded="false">☰ 章节目录</button>
+      <button type="button" id="printBtn" class="toolbtn">打印 / 保存 PDF</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">16 页超长夜话重构 · 零上下文可读 · 双 SVG 图解 · 严格合规净化</span>
+    <h1>从全链路视频自动化，<br><em>到能力重构与 AI 教育本质。</em></h1>
+    <p class="sub">一场跨越 4 小时的一线深水区复盘：剥掉浮躁泡沫，看清工具、岗位与教育的底层规律</p>
+    <p class="lead">原始资料是一场持续近 4 小时的超长深度交流实录，话题从 <strong>AIGC 视频创作自动化工作台</strong> 讲起，一路延伸到 <strong>算力硬件成本真相</strong>、<strong>设计师与 AI Skill 的生死大辩论</strong>，最终深入到 <strong>AI + 教育进校落地与布鲁姆高阶能力跃迁</strong>。本手册为你彻底理顺脉络、剔除杂音与不合规雷区，让零背景读者也能一气呵成看清 AI 深水区的实战全貌。</p>
+    <div class="chips">
+      <span class="chip">板块一 <b>AIGC 视频与草稿箱防线</b></span>
+      <span class="chip">板块二 <b>岗位转型与 Skill 演进</b></span>
+      <span class="chip">板块三 <b>AI 教育商业与认知跃迁</b></span>
+      <span class="chip">巩固 <b>18 题 + 12 记忆卡 + 规划台</b></span>
+    </div>
+    <div class="hero-bottom">
+      <a class="primary" href="#readguide">先看零背景导读 ↓</a>
+      <a class="ghost" href="#atlas">先看全景地图</a>
+      <a class="ghost" href="#workbench">打开落地规划卡</a>
+    </div>
+    <div class="contact-line hero-contact"><span>湫天整理 · 更多实战资料与交流 / 微信：</span><strong>qiushengi</strong></div>
+  </header>
+
+  <div class="article-topnote">
+    <strong>整理与合规净化说明（请先看）：</strong>
+    原始资料为 16 页按时间片自动生成的近 4 小时会议纪要，信息跨度极大且夹杂了大量社群闲聊、群员网名、付费进群推销以及部分不合规的短期流量玩法复盘。为确保<strong>没有参会背景的读者也能结构清晰、安全高效地吸收精华</strong>，本手册做了三项深度处理：① <strong>模块化重构</strong>，把凌乱的 4 小时流水账重排为“视频全链路自动化 → 职场与 Skill 演进 → AI 教育深水区 → 合规避坑清单”四大逻辑模块；② <strong>补全上下文</strong>，对文字对齐、工具中立、MCP、Obsidian、UED、430 课后服务、布鲁姆分类法、自注意力机制等专业概念做通俗拆解；③ <strong>严格合规净化</strong>，彻底删去所有个人隐私网名、社群收费引流、点名友商拉踩、低俗及违背平台规则的违规自动化与侵权搬运细节，只保留合法合规、经得起周期检验的工程与商业洞见。
+  </div>
+
+  <!-- 阅读引导 -->
+  <section id="readguide">
+    <div class="sec-h"><span class="sec-n">阅读引导</span><h2>1 分钟理清：这 4 小时到底跨了哪三大战场？</h2></div>
+    <p class="sec-desc">如果直接看原稿，你会疑惑“怎么前面在讲剪视频，中间在吵 Skill 没用，后面又在讲布鲁姆教育分类法？”其实三者都在回答同一个终极问题——<strong>AI 工具越来越强之后，人的真实价值到底该站到哪一层？</strong></p>
+
+    <div class="grid3">
+      <div class="card b guide-card">
+        <div class="mini">01 · 如果你做内容 / 短视频 / IP</div>
+        <h3>精读第 01–02 章</h3>
+        <p>掌握多平台“草稿箱人工终审”防线、文字对齐锚点、剪映工程衔接，以及 16G 显存/渲染耗时的真实硬件账本。</p>
+      </div>
+      <div class="card v guide-card">
+        <div class="mini">02 · 如果你是设计师 / 开发者 / 职场人</div>
+        <h3>必读第 03–04 章</h3>
+        <p>直击“纯美工不如懂业务的客服”“囤 300 个 Skill 淘汰大半”的一线真相，明确向审美决策、业务端与判断力跃迁的路线。</p>
+      </div>
+      <div class="card t guide-card">
+        <div class="mini">03 · 如果你是教育从业者 / 家长</div>
+        <h3>深读第 05–07 章</h3>
+        <p>看透公办/私立校差异、“家长定方向 + AI 给答案 + 老师做引导”黄金三角，以及用布鲁姆高阶能力打破传统教育天花板。</p>
+      </div>
+    </div>
+
+    <div class="learn-status" aria-live="polite">
+      <div><span>已完成阅读</span><b id="statReading">0 / 8 章</b></div>
+      <div><span>测验已答题</span><b id="statQuiz">0 / 18 题</b></div>
+      <div><span>记忆卡已掌握</span><b id="statFlash">0 / 12 张</b></div>
+      <a class="ghost" href="#exam">进入分层测验 →</a>
+    </div>
+
+    <div class="search-area">
+      <label for="searchInput">全手册快搜</label>
+      <input id="searchInput" type="search" placeholder="试试搜：草稿箱、文字对齐、16G、设计师、Skill、记忆沉淀、430、布鲁姆、确定性" autocomplete="off" aria-label="搜索本手册内容">
+      <button id="searchClear" type="button">清空</button>
+    </div>
+    <div id="searchResult" class="search-result" aria-live="polite" role="status"></div>
+  </section>
+
+  <!-- 全景总图 -->
+  <section id="atlas">
+    <div class="sec-h"><span class="sec-n">全景</span><h2>一张系统总图，贯通“工具自动化 → 能力重构 → 教育本质”</h2></div>
+    <p class="sec-desc">从“让工具帮人干苦力活”，到“看清大模型越强外挂越少”，再到“培养下一代不可被替代的高阶能力”，三层演进一脉相承。</p>
+
+    <div class="atlas">
+      <div class="atlas-eyebrow">THREE-LAYER AI EVOLUTION · 从效率工具到认知护城河的完整脉络</div>
+      <svg class="atlas-svg" viewBox="0 0 1000 375" role="img" aria-label="三层跃迁全景图：第一层AIGC视频创作全链路与草稿箱防线、算力硬件底线；第二层设计师向业务与审美决策转型、Skill从繁杂外挂演进为记忆沉淀与企业判断力；第三层AI教育进校路径、教能力而非教工具、布鲁姆分析评估创造高阶跃迁">
+        <defs>
+          <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+            <path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#8CA6C5" stroke-width="1.6"/>
+          </marker>
+          <filter id="sh" x="-8%" y="-15%" width="116%" height="135%">
+            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#224A72" flood-opacity=".07"/>
+          </filter>
+        </defs>
+        <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+          <path d="M312 162 L348 162 M650 162 L686 162" stroke="#9EB4CE" stroke-width="2.6" fill="none" marker-end="url(#arr)"/>
+
+          <!-- 板块 1：工具层 -->
+          <rect x="16" y="36" width="294" height="252" rx="18" fill="#F2F7FF" stroke="#C6DAFB" filter="url(#sh)"/>
+          <rect x="34" y="54" width="124" height="25" rx="7" fill="#2E6BE6"/>
+          <text x="96" y="71" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">第一层 · 工具与流水线</text>
+          <text x="34" y="108" font-size="18" font-weight="bold" fill="#16303D">AIGC 视频半自动化</text>
+          <text x="34" y="138" font-size="13.2" fill="#4A5C6B">• 找爆款逻辑：低粉高赞 / 对标拆解</text>
+          <text x="34" y="164" font-size="13.2" fill="#4A5C6B">• 关键技术：文字对齐防音画脱节</text>
+          <text x="34" y="190" font-size="13.2" fill="#4A5C6B">• 架构原则：工具中立 + 导出剪映</text>
+          <text x="34" y="216" font-size="13.2" fill="#4A5C6B">• 算力真相：16G显存起步 / 60s≈1.5h</text>
+          <rect x="34" y="236" width="258" height="34" rx="8" fill="#E3EEFE"/>
+          <text x="163" y="258" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#234F9F">底线：仅存草稿箱 · 人工终审保安全</text>
+
+          <!-- 板块 2：能力与资产层 -->
+          <rect x="352" y="36" width="296" height="252" rx="18" fill="#FAF8FF" stroke="#DAD0F7" filter="url(#sh)"/>
+          <rect x="370" y="54" width="124" height="25" rx="7" fill="#6C4FD4"/>
+          <text x="432" y="71" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">第二层 · 岗位与外挂重构</text>
+          <text x="370" y="108" font-size="18" font-weight="bold" fill="#16303D">技能贬值与 Skill 演进</text>
+          <text x="370" y="138" font-size="13.2" fill="#4A5C6B">• 设计师破局：纯画图 → 审美与业务端</text>
+          <text x="370" y="164" font-size="13.2" fill="#4A5C6B">• 产出上限：AI 审美上限取决于人类</text>
+          <text x="370" y="190" font-size="13.2" fill="#4A5C6B">• Skill 瘦身：大模型越强，外挂越少</text>
+          <text x="370" y="216" font-size="13.2" fill="#4A5C6B">• 未来沉淀：记忆沉淀 + 企业专属判断力</text>
+          <rect x="370" y="236" width="260" height="34" rx="8" fill="#EDE7FC"/>
+          <text x="500" y="258" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#593CB8">核心：纯技能稀释 · 懂业务与通识胜出</text>
+
+          <!-- 板块 3：垂直落地与教育本质 -->
+          <rect x="690" y="36" width="294" height="252" rx="18" fill="#F3FBF9" stroke="#BCE4DC" filter="url(#sh)"/>
+          <rect x="708" y="54" width="124" height="25" rx="7" fill="#0E8A7D"/>
+          <text x="770" y="71" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fff">第三层 · 教育与高阶跃迁</text>
+          <text x="708" y="108" font-size="18" font-weight="bold" fill="#16303D">AI 教育商业与本质</text>
+          <text x="708" y="138" font-size="13.2" fill="#4A5C6B">• 进校破局：系统+培训，而非单卖工具</text>
+          <text x="708" y="164" font-size="13.2" fill="#4A5C6B">• 商业逻辑：教底层能力，防工具过时</text>
+          <text x="708" y="190" font-size="13.2" fill="#4A5C6B">• 黄金三角：家长定方向 / AI答 / 师引导</text>
+          <text x="708" y="216" font-size="13.2" fill="#4A5C6B">• 认知杠杆：布鲁姆分析、评估、创造</text>
+          <rect x="708" y="236" width="258" height="34" rx="8" fill="#DFF5F0"/>
+          <text x="837" y="258" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#176B61">本质：用确定性唤醒内驱 · 育高阶思维</text>
+
+          <!-- 底部贯通带 -->
+          <rect x="16" y="310" width="968" height="46" rx="12" fill="#FFF8EC" stroke="#F4DFBB"/>
+          <text x="500" y="338" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#9A5B10">贯穿全场的底层红线：拒绝粗放套利与违规自动化 · 把复杂度留给系统，把审美、判断与合规守在人手里</text>
+        </g>
+      </svg>
+
+      <div class="atlas-stack">
+        <a href="#ch1"><b>第一层 · 视频半自动化</b><small>草稿箱防线 · 文字对齐 · 工具中立</small></a>
+        <a href="#ch2"><b>算力与退潮真相</b><small>16G 显存底线 · 极简用户体验</small></a>
+        <a href="#ch3"><b>第二层 · 岗位与 Skill 重构</b><small>向业务端转型 · 外挂越少越强</small></a>
+        <a href="#ch5"><b>第三层 · AI 教育与高阶跃迁</b><small>教能力防过时 · 布鲁姆高阶能力</small></a>
+      </div>
+      <div class="atlas-note">图解 01 · 将 4 小时三大跨度板块统一在“工具降本 → 能力重构 → 认知升级”的演进主轴上。</div>
+      <div class="atlas-bottom"><strong>全篇最值钱的共识：</strong>工具层会越来越傻瓜化、越来越内化进大模型；真正拉开个人与企业长期差距的，不是囤了多少插件或投机取巧的脚本，而是<strong>合规稳健的工作流、懂业务的审美判断力，以及“分析、评估、创造”的高阶认知能力</strong>。</div>
+    </div>
+  </section>
+
+  <!-- 第 01 章 -->
+  <section id="ch1" class="chapter">
+    <div class="sec-h"><span class="sec-n">01</span><h2>AIGC 视频全链路工作台：从找爆款到“草稿箱人工终审防线”</h2></div>
+    <p class="sec-desc">上半场由一位拥有跨界技术背景的一线开发者展示其自研的“爆款视频全链路工作台”。抛开具体软件外壳，最值得学的是它的四条架构与风控设计理念。</p>
+
+    <div class="atlas">
+      <div class="atlas-eyebrow">AIGC CONTENT PIPELINE · 半自动化内容创作与安全分发全链路图</div>
+      <svg class="atlas-svg" viewBox="0 0 980 260" role="img" aria-label="视频创作全链路流程图：第一步合规洞察低粉高赞爆款与博主规律，第二步用免费或自有API跑通文案改写与AI分镜，第三步通过文字对齐、TTS数字人、局部素材生成粗剪并导出剪映工程精修，第四步仅同步至各平台草稿箱由人工审核发布">
+        <defs>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+            <path d="M0 0 L7 3.5 L0 7" fill="none" stroke="#8BA4C4" stroke-width="1.6"/>
+          </marker>
+        </defs>
+        <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+          <path d="M225 110 L254 110 M468 110 L497 110 M711 110 L740 110" stroke="#9AB2CE" stroke-width="2.3" fill="none" marker-end="url(#arr2)"/>
+
+          <rect x="16" y="28" width="208" height="164" rx="15" fill="#F2F7FF" stroke="#C5DAFB"/>
+          <text x="32" y="56" font-size="12" font-weight="bold" fill="#2E6BE6">STEP 01 · 选题洞察</text>
+          <text x="32" y="84" font-size="16" font-weight="bold" fill="#16303D">找高赞粉比爆款</text>
+          <text x="32" y="112" font-size="12.5" fill="#4A5C6B">• 锁定“低粉高赞”标的</text>
+          <text x="32" y="134" font-size="12.5" fill="#4A5C6B">• 拆解对标结构与受众点</text>
+          <text x="32" y="156" font-size="12.5" fill="#4A5C6B">• 沉淀至 Obsidian 知识库</text>
+          <text x="32" y="180" font-size="11.5" fill="#678099">避开第三方强数据壁垒</text>
+
+          <rect x="258" y="28" width="208" height="164" rx="15" fill="#F4FBF9" stroke="#BCE4DC"/>
+          <text x="274" y="56" font-size="12" font-weight="bold" fill="#0E8A7D">STEP 02 · 低本生成</text>
+          <text x="274" y="84" font-size="16" font-weight="bold" fill="#16303D">开放 API 与脚本</text>
+          <text x="274" y="112" font-size="12.5" fill="#4A5C6B">• 先用免费额度跑通链路</text>
+          <text x="274" y="134" font-size="12.5" fill="#4A5C6B">• 支持自由替换自有 API</text>
+          <text x="274" y="156" font-size="12.5" fill="#4A5C6B">• 文案改写、转图文与自检</text>
+          <text x="274" y="180" font-size="11.5" fill="#678099">支持接入 MCP 外部工作流</text>
+
+          <rect x="501" y="28" width="208" height="164" rx="15" fill="#FAF8FF" stroke="#D9CEF7"/>
+          <text x="517" y="56" font-size="12" font-weight="bold" fill="#6C4FD4">STEP 03 · 剪辑精修</text>
+          <text x="517" y="84" font-size="16" font-weight="bold" fill="#16303D">文字对齐 + 导出精装</text>
+          <text x="517" y="112" font-size="12.5" fill="#4A5C6B">• 文字为锚解决音画脱节</text>
+          <text x="517" y="134" font-size="12.5" fill="#4A5C6B">• 单镜头锁定 + 质检舞台</text>
+          <text x="517" y="156" font-size="12.5" fill="#4A5C6B">• 导出剪映草稿二次精修</text>
+          <text x="517" y="180" font-size="11.5" fill="#678099">工具中立 · 不绑定封闭生态</text>
+
+          <rect x="744" y="28" width="220" height="164" rx="15" fill="#FFF5F7" stroke="#F2CCD4"/>
+          <text x="760" y="56" font-size="12" font-weight="bold" fill="#C7465F">STEP 04 · 防御分发</text>
+          <text x="760" y="84" font-size="16" font-weight="bold" fill="#16303D">只进草稿箱·人工发</text>
+          <text x="760" y="112" font-size="12.5" fill="#4A5C6B">• 多平台账号统一管理看板</text>
+          <text x="760" y="134" font-size="12.5" fill="#4A5C6B">• 严禁违规全自动直接群发</text>
+          <text x="760" y="156" font-size="12.5" fill="#4A5C6B">• 内容先入草稿箱人工核验</text>
+          <text x="760" y="180" font-size="11.5" fill="#9E344A" font-weight="bold">宁降效率 · 死守合规保号</text>
+
+          <rect x="16" y="208" width="948" height="36" rx="9" fill="#F4F8FC" stroke="#D5E1EE"/>
+          <text x="490" y="231" text-anchor="middle" font-size="12.8" fill="#4A5C6B">定位本质：AI 负责干 70% 的粗剪与“苦力活”，最终出彩的特效、审片与发布动作必须由人类接管</text>
+        </g>
+      </svg>
+      <div class="atlas-note">图解 02 · 从选题洞察到防御性分发的 AIGC 半自动化视频生产链路。</div>
+    </div>
+
+    <div class="grid2">
+      <div class="card b">
+        <h3><span class="ico">防</span>最清醒的一条防线：“仅存草稿箱，人工手动发布”</h3>
+        <p>很多新手一听“全链路自动化”，就幻想点一下按钮把几百条视频全自动发遍全网。主讲人反复强调这是<strong>极高风险的作死行为</strong>：</p>
+        <ul>
+          <li>主流内容平台对批量机器操作、异常自动化接口与高频发布有极其严格的风控监测，全自动代发极易触发限流甚至封号；</li>
+          <li><strong>最稳妥的工程折中：</strong>工作台只负责把多平台账号集成到统一看板、做好封面与图文视频物料，<strong>一键同步进各平台“草稿箱”，最后一步坚决由人工审核并手动发布</strong>——宁可牺牲部分自动化效率，也要死守账号安全与内容合规底线。</li>
+        </ul>
+      </div>
+      <div class="card t">
+        <h3><span class="ico">中</span>“搭台唱戏 + 工具中立”的开放架构设计</h3>
+        <p>在工程实现上，这套工作台有四个非常值得内容团队借鉴的务实思路：</p>
+        <ul>
+          <li><strong>低门槛跑通：</strong>先用免费大模型额度（如智谱、主流开放接口等）跑通整条业务链路，验证有效后再接付费 API，降低试错阻力；</li>
+          <li><strong>文字对齐锚点：</strong>针对数字人与口播视频最常见的“音画脱节”痛点，以<strong>文字脚本作为统一锚点</strong>对齐口型、画面与分镜；</li>
+          <li><strong>工具中立不绑架：</strong>支持导出<strong>剪映草稿工程</strong>做二次精修，也支持接入 <strong>MCP</strong> 工作流与 <strong>Obsidian</strong> 知识库；</li>
+          <li><strong>算力能省则省：</strong>作图和动效环节不鼓励把全部算力砸进云端接口，优先复用本地优质素材库与合规现成素材。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <div class="learn-head">
+        <span class="learn-tag">坦诚的现状评估 · 别被“一键出片”四个字误导</span>
+        <h3>当前 AI 视频工作台仍处于“半自动化高级剪辑助手”阶段</h3>
+      </div>
+      <p class="why"><strong>大白话真相：</strong>虽然系统能做到“一句话指令一键粗剪”，也覆盖了真人口播、数字人以及古风/都市等短剧预设风格，但主讲人非常诚实地亮出了三大现实短板：① <strong>前端分镜可视化尚未完善</strong>，仍高度依赖 AI 对话生成；② <strong>AI 原生动效非常有限</strong>，目前只能干拼基础模板的“苦力活”，想要炫酷成片必须靠人工喂庞大的本地动效素材库并做拉片读帧精装修；③ <strong>第三方平台存在极强数据壁垒</strong>，很多榜单和链接无法直接拉取。</p>
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>为什么这套定位“全链路自动化”的工作台，反而强烈建议取消“一键直接发布”，改成“同步到草稿箱由人工发布”？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">因为各内容平台对批量机器自动发布的风控极为严格，且 AI 生成内容存在事实或措辞偏差风险。仅同步至草稿箱交由人工审片后手动发布，既保留了前面 80% 的制作提效，又守住了账号安全与内容合规生命线。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch1"> 我已读懂第 01 章视频全链路与草稿箱防线</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>看完了软件流程，下一章直接算硬账——本地部署到底需要什么显卡？为什么有人囤卡亏惨？</span><a href="#ch2">继续第 02 章：算力硬件真相与退潮复盘 →</a></div>
+  </section>
+
+  <!-- 第 02 章 -->
+  <section id="ch2" class="chapter">
+    <div class="sec-h"><span class="sec-n">02</span><h2>算力、硬件门槛与泡沫退潮复盘：打破“零成本自动印钞”幻想</h2></div>
+    <p class="sec-desc">很多宣传把“本地部署零成本生成视频”吹得天花乱坠。这一章把现场几位实战者吐露的硬件底线、渲染耗时、囤卡亏损教训和客户端产品规律一次摆上桌面。</p>
+
+    <div class="grid4">
+      <div class="stat-card">
+        <div class="stat-num">16G 显存</div>
+        <div class="stat-label">本地部署起步底线</div>
+        <div class="stat-sub">明确 6G 显卡完全不够用，勿信低配硬跑幻想</div>
+      </div>
+      <div class="stat-card s">
+        <div class="stat-num">1–1.5 小时</div>
+        <div class="stat-label">60 秒 1K 视频生成耗时</div>
+        <div class="stat-sub">算力与时间双重瓶颈在当前阶段依然客观存在</div>
+      </div>
+      <div class="stat-card t">
+        <div class="stat-num">4070S 级</div>
+        <div class="stat-label">本地 4K 渲染参考门槛</div>
+        <div class="stat-sub">免云端积分消耗，但算力成本转嫁给了本地硬件</div>
+      </div>
+      <div class="stat-card v">
+        <div class="stat-num">约七成效果</div>
+        <div class="stat-label">本地化替代云端顶尖模型</div>
+        <div class="stat-sub">例如本地平替风格方案与顶尖闭源方案仍有代差</div>
+      </div>
+    </div>
+
+    <div class="two-compare">
+      <div class="compare bad">
+        <div class="tag">一线踩坑教训 · AIGC 泡沫退潮后的心酸</div>
+        <h3>囤卡重资产 + 短期粗放套利，终成烫手山芋</h3>
+        <p>• <strong>硬件与团队误判：</strong>多位一线从业者在复盘中坦言，前期盲目看好粗放式批量内容红利而重金囤积显卡、扩招团队，结果平台算法收紧、粗放流量见顶后，面临<strong>账号闲置、团队撤散与囤卡亏损</strong>的现实教训。</p>
+        <p>• <strong>“免费午餐”的错觉：</strong>无论是依赖外部短期赠送的有限免费 Token 活动（额度缩水、顶多撑几天），还是试图走违背平台规则的短期搬运与批号路线，都无法撑起稳定的长期生意。</p>
+      </div>
+      <div class="compare good">
+        <div class="tag">穿越周期的产品与商业共识</div>
+        <h3>轻量化架构 + 极致低门槛体验 + 垂直行业真价值</h3>
+        <p>• <strong>保持系统轻量化：</strong>不要把所有庞杂重型模块硬塞进一个软件里拖垮体验，宁可牺牲局部花哨功能，也要保证工具轻快稳定。</p>
+        <p>• <strong>“极简傻瓜式”商业化规律：</strong>多位商业操盘手达成共识——<strong>复杂的技术配置往往是变现的绊脚石</strong>；面向普通用户和中小老板的客户端必须把 API 配置等繁琐步骤彻底封装，做到越简单直观越好用、越好卖。</p>
+        <p>• <strong>切入真实垂直拓客：</strong>例如结合财税、审计等专业行业的痛点口播与自然表情数字人演示，服务实体业务的真实获客需求，远比追逐短期泛流量套利走得更稳。</p>
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>为什么说“本地部署免积分”并不是真正的“零成本”，普通创业者在投入硬件前必须算清哪两笔账？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">第一笔是硬件折旧与门槛账（6G 显卡根本跑不动，16G 显存起步、4K 渲染需 4070S 级中高端卡，盲目囤卡极易亏损）；第二笔是时间与质量账（60 秒视频耗时 1–1.5 小时，且部分本地平替效果仅达七成）。应先用轻量云端额度跑通真实变现闭环，再按需购置硬件。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch2"> 我已读懂第 02 章算力硬件真相与产品规律</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>聊完内容工具与算力现实，夜话进入第二个极具冲击力的高能战场：岗位会被谁替代？囤了几百个 Skill 还有用吗？</span><a href="#ch3">继续第 03 章：设计师与纯技能岗转型 →</a></div>
+  </section>
+
+  <!-- 第 03 章 -->
+  <section id="ch3" class="chapter">
+    <div class="sec-h"><span class="sec-n">03</span><h2>设计师会被 AI 取代吗？从“画图执行”向“审美与业务端”跃迁</h2></div>
+    <p class="sec-desc">当话题转到“AI 对设计行业和职场新人的冲击”，几位企业主、设计从业者与产品经理展开了毫不留情、却极其清醒的现场直击。</p>
+
+    <div class="debate">
+      <div class="debate-head">
+        <span class="debate-badge">职场真相 · 纯技能岗位的价值稀释</span>
+        <h3>AI 到底淘汰的是“设计师”，还是“不懂业务的画图工”？</h3>
+      </div>
+      <div class="debate-grid">
+        <div class="debate-q">
+          <b>残酷现实（一线企业主与观察者视角）</b>
+          • <strong>普通审美极易被复刻：</strong>一旦企业将品牌规范与优质案例沉淀进知识库，AI 就能低成本批量产出达标物料，初级执行型设计师将遭受重创。<br>
+          • <strong>真实企业案例：</strong>有企业主直言，在自己公司里，<strong>懂市场和客户的客服人员用 AI 做出的物料，转化效果已经优于不懂业务的纯美工</strong>；也正因缺乏一线业务经验，越来越多企业开始收紧对零经验纯执行岗的招聘。
+        </div>
+        <div class="debate-a">
+          <b>破局方向（资深审美与产品视角）</b>
+          • <strong>AI 的审美上限，取决于使用它的人类：</strong>很多人觉得“AI 画出来的东西一眼假、很丑”，其实往往是因为没见过经过专业审美调教的 AI——产出不佳，本质是人的指令与审美判断不行。<br>
+          • <strong>两条活路：</strong>① 从纯 UI / 机械美工向重业务理解、懂用户心理与转化的 <strong>UED（用户体验设计）与审美决策者</strong> 转型；② 往金字塔尖走，深耕 AI 难以替代的顶尖原创审美或传统手工艺。
+        </div>
+      </div>
+      <div class="debate-take">
+        <strong>全场共识：</strong>岗位边界正在被 AI 迅速打破，死磕“纯美术/纯代码机械输出”已是死胡同。未来的高薪筹码不是“我软件操作多熟”，而是 <strong>“懂业务转化 + 高级审美把关 + 驾驭 AI 工具”</strong> 的复合能力。
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>为什么在真实企业里会出现“懂市场的客服用 AI 做的图，比不懂业务的纯美工更有效”这种现象？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">因为 AI 已经把“把画面画规整、把排版做整齐”的执行门槛拉平了。此时决定一张图能不能卖货的关键，不再是软件快捷键熟不熟，而是“你到底知不知道客户最痛的点是什么、哪句话能打动人”——客服天天跟客户打交道，业务语感更准，加上 AI 杠杆就能直接降维超越纯执行美工。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch3"> 我已读懂第 03 章纯技能岗的转型路线</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>既然工具操作正在贬值，那现在大家疯抢囤积的“几百个 AI Skill”又会走向何方？</span><a href="#ch4">继续第 04 章：AI Skill 终局大辩论 →</a></div>
+  </section>
+
+  <!-- 第 04 章 -->
+  <section id="ch4" class="chapter">
+    <div class="sec-h"><span class="sec-n">04</span><h2>AI Skill 终局之辩：“大模型越强，外挂越少” vs “企业专属判断力”</h2></div>
+    <p class="sec-desc">这一段讨论虽然篇幅精炼，却是整场技术认知含金量最高的闪光点——几位重度玩家用真金白银的实战经验，反思了“盲目囤积 Skill”的误区。</p>
+
+    <div class="card v">
+      <h3><span class="ico">痛</span>从囤积 300 多个 Skill，到亲手淘汰大半的真实复盘</h3>
+      <p>现在很多人热衷于收集动辄几百上千个 AI Skill（技能外挂插件），但在真实多项目生产环境下，一线实战者发现了一个尴尬现象：</p>
+      <ul>
+        <li><strong>多项目极易出现 Skill 边界混淆：</strong>装得越多，不同 Skill 之间的触发规则和上下文越容易互相打架，维护成本反超效率收益；</li>
+        <li><strong>大模型底座进化正在吞噬外挂：</strong>有重度玩家坦言自己曾囤积 <strong>300 多个 Skill</strong>，如今已经淘汰了大半——底层大模型越聪明、原生工具调用和理解越强，需要人为写死的外挂插件就越少。</li>
+      </ul>
+    </div>
+
+    <div class="debate">
+      <div class="debate-head">
+        <span class="debate-badge">终局交锋 · Skill 到底会不会消失？</span>
+        <h3>“外挂归零派” vs “专属判断力进化派”</h3>
+      </div>
+      <div class="debate-grid">
+        <div class="debate-q">
+          <b>观点 A：通用 Skill 将被大模型逐步内化</b>
+          随着基础模型推理与原生多模态能力持续跃升，过去靠繁杂 Skill 拼出来的通用技巧（写文案格式、简单排版、常规代码脚本）都会被模型直接吸收内化。比起折腾静态 Skill，用<strong>“实战中的长期记忆沉淀”</strong>让 AI 越用越长记性，往往更自然高效。
+        </div>
+        <div class="debate-a">
+          <b>观点 B：Skill 不会彻底消失，而是进化为“企业专属判断力”</b>
+          通用型小工具确实会被淘汰，但每个企业独有的<strong>审核红线、行业隐性规则、品牌调性与业务决策标准</strong>，通用大模型永远不可能凭空猜到。这部分沉淀下来的组织级专有判断力，将以更精炼的 Skill 或规则引擎形态长期存在。
+        </div>
+      </div>
+      <div class="debate-take">
+        <strong>实战启示（什么门槛最高？）：</strong>与其盲目囤积几百个终将过时的外挂插件，不如重点修炼两样真功夫：① 准确掌握大模型能力边界的 <strong>“AI 通识”</strong>（知道什么能交给 AI、什么不行）；② 借助 <strong>“实战记忆沉淀”</strong> 提炼出属于自己或企业的 <strong>核心判断力</strong>。
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>为什么一线重度玩家用实践总结出“用记忆沉淀替代繁杂 Skill”？两者最大的区别是什么？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">繁杂静态 Skill 是人提前写死的一堆死板指令集，项目一多就互相冲突且跟不上模型升级；而“记忆沉淀”是让 AI 在真实项目复盘和改稿反馈中自己长记性，动态记住你的偏好、避坑点和业务标准，既轻量又越用越贴身。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch4"> 我已读懂第 04 章 AI Skill 演进真相</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>上半场与中场理清了工具与职场，下半场长达 1.5 小时全部聚焦一个超级垂直蓝海——AI + 教育！</span><a href="#ch5">继续第 05 章：AI 进校园的 B 端困局与破局 →</a></div>
+  </section>
+
+  <!-- 第 05 章 -->
+  <section id="ch5" class="chapter">
+    <div class="sec-h"><span class="sec-n">05</span><h2>AI 进校园的生态真相：公办 vs 私立，“有资源没交付，有技术没渠道”</h2></div>
+    <p class="sec-desc">下半场进入长达一个半小时的“AI + 教育”深度拆解。拥有十年软件公司背景与一线校园落地经验的实践者，把 B 端进校的商业生态讲得极为透彻。</p>
+
+    <div class="card b">
+      <h3><span class="ico">痛</span>一语道破教育 AI 的结构性卡点</h3>
+      <p>很多手里有校长资源的渠道商，或者手里有 AI 技术的软件团队，一头扎进校园都会碰壁。核心症结浓缩成十个字：<strong>“有资源没交付，有技术没渠道。”</strong> 并且必须分清两种截然不同的学校生态：</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%">对比维度</th>
+              <th style="width:41%">公办学校生态</th>
+              <th style="width:41%">私立 / 民办学校生态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>决策与预算特征</strong></td>
+              <td>审批流程严谨审慎，经费批款周期长，受新旧教学评价体系衔接制约。</td>
+              <td>市场化程度高、面临真实招生与营收压力，对能提升办学特色与口碑的 AI 课程接受度高。</td>
+            </tr>
+            <tr>
+              <td><strong>教师核心诉求</strong></td>
+              <td>日常教学与行政事务极重，更关注工具能否切实减负省时间、助力教研与职称发展。</td>
+              <td>既关注教学减负，也急需在特色课与 <strong>“430 课后服务”</strong> 等场景中打造差异化亮点。</td>
+            </tr>
+            <tr>
+              <td><strong>落地破局抓手</strong></td>
+              <td>需围绕教学规范、信息科技课标与系统化师资培训稳步切入。</td>
+              <td>适合通过<strong>“高集成教学系统 + 课后特色能力课程 + 师资陪跑”</strong>快速跑通商业闭环。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card t">
+        <h3><span class="ico">破</span>为什么“只做基础讲座培训”没有壁垒？</h3>
+        <p>有手握学校资源的同行请教变现路径，一线实践者一针见血点破：<strong>“只做单次基础培训，既没有数据沉淀，也没有长期系统绑定，极易被换掉。”</strong></p>
+        <p>更稳健的打法是<strong>“系统底座 + 师资培训 + 课程交付”三位一体</strong>：</p>
+        <ul>
+          <li><strong>高集成校园中台：</strong>集成作业生成、质量分析及百余项教学工具，并支持教师仅用自然语言零代码搭建教学小应用，将开发门槛降到最低；</li>
+          <li><strong>极具性价比的包年算力模式：</strong>例如中小学整校包年约 <strong>5–8 万元（含算力额度、无隐藏额外充值）</strong>，支持本地部署并跨区域通用适配，为合作渠道留出约 <strong>30% 的合理分润空间</strong>；</li>
+          <li><strong>低门槛硬件账本：</strong>学生端无需高价专用设备，普通甚至二手平板（如单台约 <strong>800 元</strong>的入门级 iPad）即可接入，机构自购往往半学期即可摊平硬件投入。</li>
+        </ul>
+      </div>
+      <div class="card s">
+        <h3><span class="ico">实</span>避开进校“盲目乐观”的两个现实提醒</h3>
+        <ul>
+          <li><strong>现实一：不是所有学科老师立刻都会用。</strong>目前国内基础教育的 AI 实际普及率仍处于很低水平（讨论中估算尚不足 5%），加上校园硬件与师资精力的现实限制，<strong>初期真正能用好 AI 教学平台的，往往是信息科技老师或专项课后服务团队</strong>，绝不能幻想一套复杂软件发下去全校老师自动上手。</li>
+          <li><strong>现实二：“标准课”与“微调需求”的平衡。</strong>面对教师群体，既要提供低门槛的标准化精品教案降低上手难度，又要保留灵活修改空间满足不同老师的课堂习惯，同时必须把<strong>“先教会老师熟练掌握 AI”</strong>放在首位——进校破局点从来不只是卖工具，更是赋能教师的交付能力。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>为什么在校园 AI 落地中，主讲人认为“免费/低门槛提供校园中台系统 + 深度课程与师资培训”比“单卖软件账号或只讲一场 AI 讲座”壁垒高得多？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">只讲一场讲座留不下数据和复购；单卖工具账号则因缺乏师资培训与场景适配导致买完闲置，且家长缺乏持续付费动机。把“校园系统数据沉淀 + 师资培训 + 430 课后服务等特色课程”打通，才能真正解决“有资源没交付”的死结。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch5"> 我已读懂第 05 章 AI 进校生态与交付打法</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>看懂了学校 B 端的逻辑，下一章聚焦更有爆发力、也更具争议的 C 端 AI 教育商业模式！</span><a href="#ch6">继续第 06 章：教工具 vs 教能力 →</a></div>
+  </section>
+
+  <!-- 第 06 章 -->
+  <section id="ch6" class="chapter">
+    <div class="sec-h"><span class="sec-n">06</span><h2>教工具 vs 教能力：C 端 AI 教育的商业模式与看不见的交付门槛</h2></div>
+    <p class="sec-desc">为什么拒绝把 AI 教育软件上架应用商店？为什么纯卖工具账号家长不买单，而“教底层能力”却能跑出高口碑与高复购？</p>
+
+    <div class="two-compare">
+      <div class="compare bad">
+        <div class="tag">脆弱路线 · 卖工具账号 / 纯语法代码课</div>
+        <h3>工具一更新，产品立刻过时</h3>
+        <p>• <strong>卖软件账号死穴：</strong>有同行提议“免费给老师用、收费卖学生账号”或把软件上架应用商店，却被直击要害——<strong>AI 工具迭代极快，半年后可能出现更强的免费替代品</strong>，单靠卖工具既缺乏家长持续付费动机，又会背上沉重的售后投诉风险。</p>
+        <p>• <strong>传统机械编程培训受冲击：</strong>除信息学奥赛（信奥赛）仍需深厚算法与手写代码功底外，普通青少年的基础代码编写正大量被 AI 工具平替，单纯教语法死背代码已不再是刚需。</p>
+      </div>
+      <div class="compare good">
+        <div class="tag">长青护城河 · 教底层能力 + 教练式引导</div>
+        <h3>教“驾驭 AI 的思维与自学力”，穿越技术迭代</h3>
+        <p>• <strong>锚定核心护城河：</strong>拒绝走通用软件商店分发，而是死守<strong>“非学科类底层能力培养 + 教练式引导”</strong>——工具会变，但自主学习力、系统拆解问题和掌握 AI 边界的能力永不过时。</p>
+        <p>• <strong>家长旁听透明化建立信任：</strong>高阶课程允许并鼓励父母旁听，打破传统教培的“黑盒感”，让家长亲眼看到孩子思考与表达的变化，从而驱动高口碑裂变。</p>
+      </div>
+    </div>
+
+    <div class="card v">
+      <h3><span class="ico">模</span>拆解 C 端 AI 教育的两种定价路线与“重人力交付真相”</h3>
+      <div class="atom-card">
+        <div class="atom-head">现场两种商业路线的深度碰撞</div>
+        <div><b>低价订阅薄利路线</b><span>建议“线下地推 + 线上包月 50–200 元”，主打同步辅导“教知识”，用低门槛换取庞大用户基本盘。</span></div>
+        <div><b>高客单能力营路线</b><span>定价数千元级别（分享提及约 6,000 元级自学能力课包），主打非学科“教能力”与中学提分刚需，以“培养可替代长期传统辅导班的自学力”对冲客单价阻力。</span></div>
+        <div><b>“轻直播、重答疑”交付</b><span>典型节奏为 <strong>2 个月核心线上直播结课（每周 3–4 次）+ 微信群长期限时答疑</strong>，避免线下大班课流于形式变成缺乏实操的“兴趣班”。</span></div>
+        <div><b>极易被忽视的隐藏门槛</b><span>不要以为“卖 AI 通识概念课”可以轻松躺赚！实践者坦言背后交付门槛极高：<strong>必须具备极强专业功底与海量语料储备的高薪讲师团队（如月薪 2 万+ 级专职讲师），并且核心壁垒在“交付能力”而非单纯卖课程课件</strong>。没有过硬讲师与 AI 专业底子的人，切忌盲目跟风切入 C 端。</span></div>
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>为什么有经验的 AI 教育实践者明确拒绝“把教学软件上架应用商店单卖”，而是坚持绑定“教练式能力交付”？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">一是 AI 工具迭代极快，单卖软件极易因技术过时引发售后风险；二是纯软件无法保证孩子真正学会自主思考，很容易沦为“只拿来抄作业查答案”；只有把软件当载体、以“教练式引导 + 能力培养”为核心交付物，才能建立长期信任与口碑护城河。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch6"> 我已读懂第 06 章 AI 教育商业逻辑与交付门槛</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>商业模式看懂了，最后一章直接触达整场分享最有哲理的灵魂高度——AI 时代的教育本质是什么？</span><a href="#ch7">继续第 07 章：三角分工、自信心理学与布鲁姆跃迁 →</a></div>
+  </section>
+
+  <!-- 第 07 章 -->
+  <section id="ch7" class="chapter">
+    <div class="sec-h"><span class="sec-n">07</span><h2>AI 时代的教育本质：黄金三角分工、自信心理学与布鲁姆高阶跃迁</h2></div>
+    <p class="sec-desc">最后半小时的探讨堪称全篇思想精华：从家长怎么量化成果、孩子为什么不自信，一直深挖到布鲁姆认知分类法，彻底讲透 AI 到底该如何重塑学习。</p>
+
+    <div class="card t">
+      <h3><span class="ico">角</span>AI 时代“授人以渔”的黄金三角分工</h3>
+      <p>传统教育里，学生遇到不会的题只能苦等老师讲，或者直接搜题抄答案，根本没有形成“思考 → 反馈 → 修正”的真正学习闭环。AI 时代最理想的教学分工是一个稳固的<strong>黄金三角</strong>：</p>
+      <div class="reason-diagram" style="margin-top:14px">
+        <div class="reason-title">“引导而非灌输”的三大角色协同</div>
+        <div class="reason-chain" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <div class="reason-step"><span class="reason-id">角色 1 · 家长</span><strong>定方向 + 家庭辅助</strong><small>家长同步听课对齐认知，帮孩子明确大方向并在日常协助转述巩固，缓解老师单点压力</small></div>
+          <div class="reason-step"><span class="reason-id">角色 2 · AI 助教</span><strong>全科即时拆解与答疑</strong><small>充当 24 小时全科知识外脑，打破对单一辅导老师的依赖，把抽象目标拆解为具体任务</small></div>
+          <div class="reason-step"><span class="reason-id">角色 3 · 真人老师</span><strong>教练式引导与限时答疑</strong><small>不直接喂标准答案，而是确认学生主观意愿、赋予学习意义，引导孩子自己找出解题路径</small></div>
+        </div>
+        <figcaption>核心逻辑：结合升学或职业规划做“系统性拆解”，把空泛说教式的“培养兴趣”变成孩子跳一跳能够得着的具体任务。</figcaption>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card b">
+        <h3><span class="ico">心</span>一针见血的心理学洞察：“自信 = 结果确定性”</h3>
+        <p>讨论中为了厘清“不自信”和“自卑”的区别，实践者做了一个极为形象的思想实验：假设有一场高额奖金的“切土豆丝大赛”，徒手切你肯定不敢报名；但如果给你配上一台专门确保丝丝均匀的专业机器，让你心里有十成把握能稳赢拿奖，你立刻就会跃跃欲试。</p>
+        <p><strong>核心启示：</strong>绝大多数孩子学习畏难、缺乏自信，根源并不是天生“自卑”，而是<strong>对“我努力了到底能不能做成”完全没有把握</strong>。当 AI 作为全科辅助“超级杠杆”，让孩子清晰看见解题步骤、大幅提升<strong>结果确定性</strong>时，畏难情绪就会瓦解，学习内驱力便能自然觉醒。</p>
+      </div>
+      <div class="card v">
+        <h3><span class="ico">阶</span>布鲁姆分类法：AI 真正填补的是“高阶认知空白”</h3>
+        <p>为什么说 AI 不仅是查答案工具，更是打破传统教育天花板的超级杠杆？实践者引入教育学经典的<strong>布鲁姆认知目标分类法（Bloom's Taxonomy）</strong>给出终极答案：</p>
+        <ul>
+          <li><strong>低阶认知（记忆 → 理解 → 机械应用）：</strong>传统应试课堂消耗了学生 80% 的时间在死记硬背与题海复刻上，而这恰恰是 AI 瞬间就能满分的领域；</li>
+          <li><strong>高阶认知（分析 → 评估 → 创造）：</strong>这才是学校教育长期顾不上、却是未来社会最稀缺的顶层能力！AI 教育的终极使命，是用 AI 承接低阶检索与辅助练习，把孩子的时间和精力全面释放到<strong>深度分析、独立评估与原创创造</strong>中去。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card s">
+      <h3><span class="ico">辩</span>延伸理性共识：关于“上大学、AI 自习室与教师专业门槛”</h3>
+      <ul>
+        <li><strong>大学在 AI 时代还有用吗？</strong>多位嘉宾达成高度理性共识：无论分数高低，大学依然是获取优质社会资源、建立人际网络、拓展视野与积累人生阅历的稳固“敲门砖”；但同时，<strong>考研与深造必须有清晰目标</strong>，切忌逃避式盲从。</li>
+        <li><strong>纯机器“AI 自习室”靠谱吗？</strong>当有同行想开纯 AI 自习室时，被教育实践者直接劝退——<strong>缺乏真人思维启发、情感连接与同伴社交的纯 AI 教学很难跑通</strong>，机器永远无法取代“人影响人”的教育温度。</li>
+        <li><strong>绝不能拿孩子做实验：</strong>做 AI 教育者自己必须真正吃透底层 <strong>AI 通识</strong>（例如理解大模型为何会输出特定结果的“自注意力机制”等基本原理），而非一知半解照本宣科；同时诚实面对家长——<strong>能力成长无法靠单一死板分数瞬间量化</strong>，需依靠家长长期观察孩子主动思考与解决问题习惯的真实变化。</li>
+      </ul>
+    </div>
+
+    <div class="learn-more">
+      <details class="selfcheck">
+        <summary><span class="dot">?</span><b>读完自检：</b><span>结合布鲁姆分类法，为什么说如果孩子只拿 AI 来“直接搜答案抄作业”，非但没有受益，反而错失了 AI 教育最大的价值？</span><span class="expand-tip">点击看解析</span></summary>
+        <div class="selfcheck-a">直接抄答案连最底层的“记忆与理解”都跳过了，反而养成工具依赖；真正高价值的 AI 教育，是利用 AI 做即时拆解和反馈，把原本耗在死记硬背的时间省下来，引导孩子去训练布鲁姆金字塔顶端的“分析、评估、创造”三大高阶能力。</div>
+      </details>
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch7"> 我已读懂第 07 章教育本质与布鲁姆高阶跃迁</label>
+        <span>进度保存在当前浏览器</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>整场 4 小时三大板块全部融会贯通，最后用一章做好事实分层与合规避坑把关！</span><a href="#ch8">继续第 08 章：事实分层与合规避坑清单 →</a></div>
+  </section>
+
+  <!-- 第 08 章 -->
+  <section id="ch8" class="chapter">
+    <div class="sec-h"><span class="sec-n">08</span><h2>冷静复盘：哪些逻辑可立即复用，哪些数据与雷区必须保持警惕？</h2></div>
+    <p class="sec-desc">跨度越广的夜话，越需要一把清醒的标尺。用这张三栏清单区分“经久不衰的方法论”“待核验的经验数据”与“绝对不能碰的红线”。</p>
+
+    <div class="factlevel">
+      <div>
+        <strong>① 高度可复用的核心方法论</strong>
+        <span>• <strong>内容安全防线：</strong>视频与图文仅同步至平台草稿箱，由人工终审手动发布。<br>• <strong>开放工程原则：</strong>工具中立、支持剪映导出与自由替换合规 API，先用轻量额度跑通闭环再投硬件。<br>• <strong>职场与 Skill 策略：</strong>从纯执行向业务端与审美决策转型；用实战记忆沉淀与企业专属判断力取代盲目囤积几百个外挂 Skill。<br>• <strong>教育底层规律：</strong>教能力防过时、黄金三角分工、“自信=结果确定性”、瞄准布鲁姆高阶认知。</span>
+        <small>适用性：极高 · 经得起技术迭代检验</small>
+      </div>
+      <div>
+        <strong>② 分享者经验口径数据（谨慎参考）</strong>
+        <span>• “60 秒 1K 视频生成需 1–1.5 小时、本地部署 16G 显存起步、4070S 渲染 4K”——随模型与引擎迭代会动态变化，采购硬件前须按当下最新实测为准。<br>• “校园中台年费 5–8 万含算力、单台平板约 800 元、代理约 30% 分润、C 端能力课约 6,000 元级”——不同地区消费力与交付深度差异极大，切忌盲目套搬。<br>• “国内校园 AI 普及率不足 5%”——为现场从业者主观估算口径。</span>
+        <small>适用性：中 · 商业测算需独立核实</small>
+      </div>
+      <div>
+        <strong>③ 必须严守的合规与商业避坑红线</strong>
+        <span>• <strong>严守平台规则与版权：</strong>坚决拒绝违规批量群发、自动加好友、未经授权的侵权搬运、低俗违规引流或任何绕过平台风控的违规脚本。<br>• <strong>理性防坑劣质工具：</strong>实体老板与机构采购 AI 小程序或软件前，务必实机验证速度、稳定性、合规资质与真实售后，避开“花重金买违规半成品”。<br>• <strong>守住教育专业底线：</strong>教学者须具备扎实的 AI 通识与方法论储备，切勿外行拿孩子做实验或夸大不可量化的速成神效。</span>
+        <small>适用性：强制生命线 · 远离一切违规捷径与短期套利</small>
+      </div>
+    </div>
+
+    <div class="learn-more">
+      <div class="reading-done">
+        <label><input type="checkbox" class="chapter-check" data-chapter="ch8"> 我已读懂第 08 章事实分层与合规避坑清单（全 8 章完结）</label>
+        <span>太棒了！现在可以立即用下方规划卡、18 道测验题与 12 张记忆卡实战消化</span>
+      </div>
+    </div>
+    <div class="chapter-next"><span>三大战场全盘通透，花 3 分钟用下方规划台为自己定下接下来的行动方案。</span><a href="#workbench">进入三合一落地规划卡 →</a></div>
+  </section>
+
+  <!-- 实操工作台 -->
+  <section id="workbench">
+    <div class="sec-h"><span class="sec-n">实操</span><h2>AI 内容流水线 / 能力转型 / 教育落地三合一规划卡</h2></div>
+    <p class="sec-desc">无论你准备搭建内容生产流水线、重构自己的核心技能，还是规划 AI 教育项目，用这 6 项核心问题为自己做一次冷静体检（仅保存在当前浏览器，断网可用）。</p>
+
+    <div class="workspace">
+      <h3>生成你的《AI 深水区实战行动规划卡》</h3>
+      <p>聚焦最关键的六个决策锚点：业务切口、工具与硬件账、人工防线、Skill 瘦身、能力护城河与合规底线。</p>
+      <div class="fields">
+        <div class="field">
+          <label for="w1">1. 当前核心发力方向与真实痛点</label>
+          <small>明确你主攻的是：合规内容生产 / 垂直行业拓客 / 个人岗位向业务端转型 / 还是 AI 教育交付。</small>
+          <textarea id="w1" placeholder="例：为财税咨询团队搭建合规专业口播工作流，用自然表情数字人+真实痛点脚本解决获客难题。"></textarea>
+        </div>
+        <div class="field">
+          <label for="w2">2. 工具选型与硬件成本核算（先轻后重）</label>
+          <small>优先用哪些轻量合规 API 跑通闭环？是否确实需要购置 16G+ 显存本地硬件？</small>
+          <textarea id="w2" placeholder="例：前 30 天绝不囤显卡，先用免费/按量合规 API 跑通文案→文字对齐→剪映草稿导出，验证出单后再评估本地算力。"></textarea>
+        </div>
+        <div class="field">
+          <label for="w3">3. “草稿箱人工终审”与质量把关节点</label>
+          <small>AI 负责哪 70% 的苦力活？哪 30% 的精修、审片与发布动作必须由人工把关？</small>
+          <textarea id="w3" placeholder="例：AI 负责脚本改写、初版分镜与粗剪；人工负责拉片精修、核验专业法规准确度，并仅从草稿箱手动发布。"></textarea>
+        </div>
+        <div class="field">
+          <label for="w4">4. Skill 瘦身与核心判断力沉淀</label>
+          <small>准备淘汰哪些冗余外挂插件？哪些行业专属判断力将通过“长期记忆沉淀”固化下来？</small>
+          <textarea id="w4" placeholder="例：清理 80% 闲置提示词外挂，只沉淀“客户常见异议库、专业合规红线表、高转化口播结构复盘记忆”。"></textarea>
+        </div>
+        <div class="field">
+          <label for="w5">5. 团队 / 教学的高阶能力跃迁计划</label>
+          <small>如何把重心从“学软件按钮”转向业务理解、高级审美或布鲁姆“分析、评估、创造”高阶能力？</small>
+          <textarea id="w5" placeholder="例：设计岗向 UED 转化看齐；教育交付落实“家长定方向 + AI 给拆解 + 老师做引导”，提升学习结果确定性。"></textarea>
+        </div>
+        <div class="field">
+          <label for="w6">6. 合规底线与防坑核查项</label>
+          <small>写明严禁触碰的平台风控、版权与资质底线，以及采购外部工具/课程的实测标准。</small>
+          <textarea id="w6" placeholder="例：严禁自动批量发布与违规侵权搬运；所有商用素材与字体核验授权；外部采购软件先实机测试再付费。"></textarea>
+        </div>
+      </div>
+
+      <div class="workspace-tools">
+        <button type="button" class="primary" id="makeCard">生成实战规划卡</button>
+        <button type="button" class="ghost" id="saveDraft">保存草稿到本机</button>
+        <button type="button" class="toolbtn" id="copyCard" disabled>复制 Markdown</button>
+        <button type="button" class="toolbtn" id="exportCard" disabled>导出 .md 文件</button>
+        <button type="button" class="toolbtn" id="clearCard">清空输入</button>
+      </div>
+      <div class="assist" id="draftStatus">提示：所有输入仅存储于你本地浏览器，断网可用。</div>
+      <pre class="workspace-result" id="cardResult" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <!-- 分层测验 -->
+  <section id="exam">
+    <div class="sec-h"><span class="sec-n">训练</span><h2>18 道分层理解题：三大战场一站式验收</h2></div>
+    <p class="sec-desc">按“视频与算力 / 岗位与 Skill / 教育与本质”分三档，答完即时给出解析并自动收入错题本。</p>
+
+    <div class="exam-shell">
+      <div class="exam-top">
+        <div>
+          <div class="mini">INTERACTIVE QUIZ · 离线即测即评</div>
+          <h3>AI 创作、能力演进与教育落地综合测评</h3>
+          <p>切换下方分栏练习，全部记录仅保存于本机浏览器。</p>
+        </div>
+        <div class="exam-score">
+          <strong id="examScore">0 / 18</strong>
+          <small>当前答对题数</small>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="题库分类">
+        <button type="button" class="mode-tab active" data-mode="video">视频与算力 <small>6题</small></button>
+        <button type="button" class="mode-tab" data-mode="skill">岗位与 Skill <small>6题</small></button>
+        <button type="button" class="mode-tab" data-mode="edu">教育与本质 <small>6题</small></button>
+        <button type="button" class="mode-tab" data-mode="wrong">只看错题 <small id="wrongCount">0题</small></button>
+      </div>
+
+      <div class="exam-bar"><div id="examBar"></div></div>
+
+      <div class="quiz-card">
+        <div class="quiz-kicker" id="quizKicker">第 1 / 6 题</div>
+        <h3 id="quizQuestion">题目加载中…</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="quiz-navigation">
+          <button type="button" class="toolbtn" id="quizPrev">← 上一题</button>
+          <span id="quizPos">1 / 6</span>
+          <button type="button" class="primary" id="quizNext">下一题 →</button>
+        </div>
+      </div>
+
+      <div class="exam-note">
+        <span>答完可随时切到“只看错题”复查巩固。</span>
+        <button type="button" class="toolbtn" id="quizReset">清空答题记录</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 记忆复述卡 -->
+  <section id="memory">
+    <div class="sec-h"><span class="sec-n">记忆</span><h2>12 张翻转复述卡：3 分钟脱稿复盘 4 小时核心精华</h2></div>
+    <p class="sec-desc">先看正面问题尝试自己用大白话回答，再点击卡片翻面核对核心要点。</p>
+
+    <div class="flash-area">
+      <div class="flash-tools">
+        <span class="pill" id="flashMeta">卡片 1 / 12</span>
+        <span class="thin" id="flashProgress">已掌握 0 / 12 张</span>
+        <button type="button" class="toolbtn" id="flashUnknown">只看未掌握</button>
+      </div>
+
+      <button type="button" class="flashcard" id="flashFlip" aria-live="polite">
+        <small id="flashFace">正面 · 先尝试口头复述</small>
+        <strong id="flashText">卡片加载中…</strong>
+        <span id="flashHint">先在心里讲一遍，再点击卡片翻面核对</span>
+      </button>
+
+      <div class="flash-nav">
+        <button type="button" class="toolbtn" id="flashPrev">← 上一张</button>
+        <button type="button" class="ghost" id="flashMastered">我能讲清这一张</button>
+        <button type="button" class="primary" id="flashNext">下一张 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一页速查 -->
+  <section id="cheat">
+    <div class="sec-h"><span class="sec-n">速查</span><h2>一页速查：60 秒抓牢三大板块硬核结论</h2></div>
+    <p class="sec-desc">做内容自动化选型、职业转型规划或教育项目评估前，快速扫一眼这 6 张卡。</p>
+    <div class="cheat">
+      <div>
+        <b>1. 视频自动化的“草稿箱防线”</b>
+        <p>宁可牺牲部分发布自动化效率，也必须坚持<strong>仅同步至各平台草稿箱、由人工审片手动发布</strong>，守住账号安全与平台合规；工作台坚持<strong>工具中立</strong>（支持导出剪映工程与自由换 API）。</p>
+      </div>
+      <div>
+        <b>2. 算力硬件与体验产品真相</b>
+        <p>本地部署 <strong>16G 显存起步</strong>、60 秒 1K 视频仍需 <strong>1–1.5 小时</strong>，别轻信零成本躺赚幻想；先用轻量免费额度跑通业务闭环，客户端设计越简单直观越容易规模化变现。</p>
+      </div>
+      <div>
+        <b>3. 设计师与纯技能岗破局路</b>
+        <p><strong>AI 的审美上限取决于使用它的人类</strong>。纯美术与纯执行技能正在快速贬值，活路在于向懂市场转化的 <strong>UED / 审美决策者 / 业务端</strong> 靠拢，或深耕顶级原创与手工艺。</p>
+      </div>
+      <div>
+        <b>4. AI Skill 演进的两大方向</b>
+        <p>“大模型越强，外挂越少”——繁杂通用 Skill 正被大模型内化或被<strong>“实战长期记忆沉淀”</strong>替代；真正能留下来的是沉淀了企业标准与边界的<strong>“企业专属判断力”</strong>与个人 <strong>AI 通识</strong>。</p>
+      </div>
+      <div>
+        <b>5. AI 进校与 C 端教育商业逻辑</b>
+        <p>公办看规范减负，私立看特色溢价与 430 课后服务；进校破局在<strong>“系统 + 师资培训 + 课程交付”</strong>而非单卖工具。拒绝把教育做成易过时的纯软件账号，死守<strong>“底层能力培养 + 教练式引导”</strong>。</p>
+      </div>
+      <div>
+        <b>6. 教育本质与布鲁姆高阶跃迁</b>
+        <p>黄金三角：<strong>家长定方向 + AI 给拆解 + 老师做引导</strong>。自信的本质是<strong>结果确定性</strong>；AI 的终极教育价值在于接管机械记忆，填补传统教育在<strong>“分析、评估、创造”</strong>三大高阶能力的空白。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 零基础词表 -->
+  <section id="glossary">
+    <div class="sec-h"><span class="sec-n">词表</span><h2>零基础通俗词表：一次扫清跨界专业术语</h2></div>
+    <p class="sec-desc">从剪辑工程、硬件算力到认知教育学，全部用大白话讲透。</p>
+    <div class="gloss">
+      <div>
+        <b>低粉高赞（高赞粉比爆款）</b>
+        <p>指粉丝基数很少的账号却突然跑出极高点赞和播放的作品。这类内容往往不靠博主自带名气，而是精准踩中了大众痛点与平台算法偏好，最适合做结构拆解学习。</p>
+      </div>
+      <div>
+        <b>文字对齐（Text Alignment）</b>
+        <p>数字人及 AI 剪辑中的核心同步技术：以文案文字的时间轴作为统一锚点，把语音节奏、口型变化、字幕和画面分镜严丝合缝地对齐，避免尴尬的“音画脱节”。</p>
+      </div>
+      <div>
+        <b>工具中立 &amp; 剪映草稿导出</b>
+        <p>工作台不强迫用户把所有后期都死锁在自家封闭界面里，而是把 AI 粗剪的结果直接导出成剪映等主流剪辑软件可打开的工程草稿，方便人类剪辑师轻松做“精装修”。</p>
+      </div>
+      <div>
+        <b>拉片读帧</b>
+        <p>影视与短视频领域的专业拆解方法：把优秀样片按秒甚至按帧拆开，逐一分析它的画面构图、景别切换、动效节奏与情绪转折，喂给 AI 或用于精修优化。</p>
+      </div>
+      <div>
+        <b>MCP 与 Obsidian</b>
+        <p><strong>MCP（模型上下文协议）</strong>是让大模型连接外部工具的统一标准接口；<strong>Obsidian</strong> 是一款极受欢迎的本地双链知识库笔记软件，常用来把灵感、爆款拆解与个人经验长期沉淀成数字资产。</p>
+      </div>
+      <div>
+        <b>UED（用户体验设计）</b>
+        <p>User Experience Design。相比只负责“画得好看”的纯美工/纯 UI，UED 更关注用户完整使用路径、心理预期、交互效率与最终商业转化，是 AI 时代设计师向业务端转型的重要方向。</p>
+      </div>
+      <div>
+        <b>AI 通识</b>
+        <p>不是背几条网红提示词，而是真正理解大模型底层是怎么运作的、擅长什么、天然局限与幻觉边界在哪里，从而能精准指挥 AI 并判断产出对错的底层认知素养。</p>
+      </div>
+      <div>
+        <b>“430”课后服务</b>
+        <p>中小学在下午四点半放学后开展的校内课后延时素质拓展服务，常包含科技、艺术、信息与 AI 实践等特色课程，是当前学校尤其是私立校引入素质能力课程的重要场景。</p>
+      </div>
+      <div>
+        <b>强化训练与数据蒸馏（科普）</b>
+        <p>大模型训练里的两个高阶概念：强化训练通过不断试错与正向反馈让模型越做越准；数据蒸馏则是把超大模型的聪明经验“浓缩提炼”教给更小、跑得更快的轻量化模型。</p>
+      </div>
+      <div>
+        <b>结果确定性（自信心理学）</b>
+        <p>本章讨论的核心心理机制：人们面对一件事之所以犹豫畏难，往往不是自卑，而是看不清做成路径、心里没底；当工具和方法让成功路径清晰可见时，行动内驱力便会自然产生。</p>
+      </div>
+      <div>
+        <b>自注意力机制（Self-Attention）</b>
+        <p>现代 Transformer 大模型最核心的底层算法原理，决定了模型在读一句话或一篇文章时，如何自动分配权重去“盯住”上下文里最关键的词与逻辑关联，是检验 AI 教育者底层通识的经典概念。</p>
+      </div>
+      <div>
+        <b>布鲁姆分类法（Bloom's Taxonomy）</b>
+        <p>教育学最经典的认知六层金字塔，由低到高依次为：<strong>记忆 → 理解 → 应用 → 分析 → 评估 → 创造</strong>。AI 时代教育的核心跃迁，就是从前三层低阶机械训练转向后三层高阶思维培养。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>AI 全链路创作、能力演进与教育落地实战手册（独立离线学习手册）</strong></div>
+    <div class="contact-line footer-contact"><span>湫天整理 · 更多实战资料与交流 / 微信号：</span><strong>qiushengi</strong></div>
+    <div>单文件 UTF-8 离线可用 · 所有阅读进度、测验成绩与规划卡草稿均仅存于本机浏览器 · 已完成结构重组与严格合规净化</div>
+  </footer>
+</main>
+</div>
+
+<div class="mobile-panel" id="mobileNav" aria-label="移动端章节目录"></div>
+<button type="button" class="backtop" id="backtop" aria-label="返回顶部">↑</button>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'qiutian_ai_video_skill_edu_v1';
+
+  const SECTIONS = [
+    {id:'readguide', title:'阅读引导 · 四大场次脉络', keys:'引导 三大战场 视频 设计师 Skill 教育 布鲁姆'},
+    {id:'atlas', title:'全景总图 · 三重深水区地图', keys:'总图 半自动化 技能贬值 教育本质 高阶认知'},
+    {id:'ch1', title:'01 · 全链路工作台与“草稿箱防线”', keys:'低粉高赞 爆款 草稿箱 人工发布 文字对齐 音画脱节 剪映 工具中立 MCP Obsidian 拉片读帧'},
+    {id:'ch2', title:'02 · 算力硬件真相与退潮复盘', keys:'16G显存 6G显卡 1K视频 1.5小时 4070S 4K 七成 囤卡 傻瓜式 财税 数字人'},
+    {id:'ch3', title:'03 · 设计师会消失吗？纯技能转型路', keys:'设计师 美工 客服 审美上限 UED 业务端 纯技能 稀释'},
+    {id:'ch4', title:'04 · Skill 终局之辩：外挂与判断力', keys:'300个Skill 边界混淆 记忆沉淀 大模型越强外挂越少 企业判断力 AI通识'},
+    {id:'ch5', title:'05 · AI 进校困局：公办 vs 私立路径', keys:'公办 私立 430课后服务 有资源没交付 5-8万 800元 iPad 30%分润 信息科技老师 普及率'},
+    {id:'ch6', title:'06 · 教工具 vs 教能力：商业模式拆解', keys:'应用商店 信奥赛 编程 能力培养 教练式 家长旁听 50-200元 6000元 轻交付重答疑 讲师'},
+    {id:'ch7', title:'07 · 教育本质：三角分工与布鲁姆跃迁', keys:'黄金三角 家长定方向 AI答疑 老师引导 切土豆 自信 结果确定性 布鲁姆 分析 评估 创造 大学 AI自习室 自注意力机制'},
+    {id:'ch8', title:'08 · 事实分层与合规避坑清单', keys:'红线 合规 风控 版权 小程序 实测'},
+    {id:'workbench', title:'实操 · AI 落地三合一规划卡', keys:'工作台 规划卡 Markdown 导出'},
+    {id:'exam', title:'训练 · 18 道分层理解题', keys:'测验 答题 错题'},
+    {id:'memory', title:'记忆 · 12 张翻转复述卡', keys:'记忆卡 复述卡 翻转'},
+    {id:'cheat', title:'一页速查', keys:'速查 摘要 总结'},
+    {id:'glossary', title:'零基础通俗词表', keys:'词表 术语 文字对齐 UED 430 布鲁姆 自注意力机制'}
+  ];
+
+  const QUESTIONS = [
+    // video (0-5)
+    {mode:'video', chap:'第 01 章', q:'在多平台视频创作全链路工作台中，为避免触发平台风控与封号，最稳妥的分发机制设计是什么？', opts:[
+      '开通 24 小时全自动无人值守批量直发，完全不要人工看',
+      '一键同步物料至各平台草稿箱，最后由人工审核内容并手动发布',
+      '用破解脚本绕过平台频率限制强行推送',
+      '把所有视频只保存在本地硬盘，从不上传'
+    ], ans:1, exp:'宁可牺牲部分自动化发布效率，也要用“仅存草稿箱 + 人工审核发布”守住账号安全与内容合规底线。'},
+    {mode:'video', chap:'第 01 章', q:'为解决 AI 数字人与自动剪辑视频常见的“音画脱节、嘴型对不上”痛点，工作台采用的核心技术思路是？', opts:[
+      '把视频调成静音只放背景音乐',
+      '采用“文字对齐”技术，以文字脚本作为统一时间锚点对齐口型与画面',
+      '把所有镜头速度强行加快三倍',
+      '只做纯静态 PPT 幻灯片'
+    ], ans:1, exp:'以文字作为统一锚点对齐口型、字幕和分镜，精准切中了 AI 视频常犯的音画不同步软肋。'},
+    {mode:'video', chap:'第 01 章', q:'为什么该视频工作台强调“工具中立”并支持导出剪映等外部剪辑草稿工程？', opts:[
+      '因为 AI 一键粗剪动效和前端可视化仍有限，导出剪映工程能让创作者低迁移成本完成“精装修”',
+      '因为工作台自己完全不能做任何粗剪',
+      '因为剪映强制要求所有外部软件必须绑定',
+      '为了让文件体积变得更大'
+    ], ans:0, exp:'当前 AI 视频工具最擅长干 70% 的粗剪“苦力活”，支持导出主流剪辑草稿与接入 MCP 等外部工作流，既降低迁移成本又能由人完成高品质精修。'},
+    {mode:'video', chap:'第 02 章', q:'关于本地部署 AI 视频与模型渲染的硬件门槛与耗时，以下哪项最符合现场一线实测真相？', opts:[
+      '4G 显存老笔记本 10 秒即可零成本生成 4K 大片',
+      '6G 显存完全不够用，本地部署需 16G 显存起步，生成 60 秒 1K 视频仍需约 1–1.5 小时',
+      '本地部署完全不吃显卡，只靠键盘鼠标就能渲染',
+      '本地免费平替模型的效果已经 100% 全面超越所有云端顶尖模型'
+    ], ans:1, exp:'一线实测直接打破“低配零成本幻想”：16G 显存是起步底线、4K 渲染需 4070S 级显卡、60 秒视频耗时 1–1.5 小时，且部分本地平替风格效果仅约七成。'},
+    {mode:'video', chap:'第 02 章', q:'新手在搭建 AIGC 内容工作流初期，最理性控本的“零门槛试水”策略是？', opts:[
+      '先贷款囤十张顶级显卡搭建机房，再想做什么内容',
+      '先配置合规免费/按量大模型接口跑通业务闭环，作图尽量复用本地与现成合规素材，验证盈利后再按需扩容',
+      '把所有预算全部用来买别人打包好的违规自动群控工具',
+      '每天把全部算力砸在无节制云端生图上'
+    ], ans:1, exp:'多位一线从业者用囤卡亏损的真实教训警示：务必“先轻后重”，先跑通合规商业闭环再投入重硬件。'},
+    {mode:'video', chap:'第 02 章', q:'针对普通用户与中小老板的 AI 客户端产品，现场多位商业操盘手达成的核心产品共识是？', opts:[
+      '界面参数越多、API 配置越复杂，显得越高级越好卖',
+      '必须把复杂技术配置消化在底层，交付给用户的客户端越极简、越开箱即用越好卖',
+      '强迫每个买软件的小白先自己学三个月 Python 编程',
+      '干脆取消图形界面，全靠命令行黑框操作'
+    ], ans:1, exp:'技术复杂度往往是商业变现的绊脚石；只有帮用户跨过繁琐配置与 API 接入门槛、做到极致简单直观，产品才具备大规模商业化能力。'},
+
+    // skill (6-11)
+    {mode:'skill', chap:'第 03 章', q:'为什么在真实企业实战中会出现“懂市场的客服用 AI 做出的图，效果优于不懂业务的纯美工”？', opts:[
+      '因为客服每天都在偷偷上美术学院网课',
+      '因为 AI 拉平了基础执行作图门槛，决定物料转化效果的核心筹码已从软件操作转移到“懂市场与客户痛点”',
+      '因为所有企业都已经禁止招聘任何设计师',
+      '因为 AI 只能给客服部门使用'
+    ], ans:1, exp:'纯执行技能价值正在被 AI 迅速稀释，懂业务、懂用户需求的人叠加 AI 杠杆，能直接降维超越只懂软件操作不懂业务的纯执行岗位。'},
+    {mode:'skill', chap:'第 03 章', q:'面对 AI 对设计行业的冲击，讨论达成一致的“AI 审美上限决定因素”和“设计师转型出路”分别是？', opts:[
+      '上限取决于显卡品牌；出路是死磕纯机械抠图速度',
+      '上限取决于使用它的人类；出路是从纯美术执行向懂业务的 UED / 审美决策者转型，或深耕顶级审美与手工艺',
+      'AI 永远不可能画出好看的图；设计师完全不需要关注 AI',
+      '所有设计师都应该立刻彻底放弃审美训练'
+    ], ans:1, exp:'“产出不好看往往是人的审美与调教不过关。”向审美决策者与业务端靠拢，才是纯技能型岗位穿越周期的活路。'},
+    {mode:'skill', chap:'第 04 章', q:'一位曾囤积了 300 多个 AI Skill 的一线重度玩家，在多项目实战后淘汰了大半并得出什么核心规律？', opts:[
+      '囤积的 Skill 越多，AI 就会自动变得越聪明',
+      '多项目下繁杂 Skill 极易边界混淆；随着基础大模型越来越强，“大模型越强，外挂越少”',
+      '因为 Skill 文件占满了 10TB 硬盘空间',
+      '所有大模型以后都不再需要任何上下文信息'
+    ], ans:1, exp:'通用工具类外挂插件正被持续进化的底座大模型逐步内化，盲目囤积几百个静态 Skill 不仅维护沉重，还容易引发规则打架。'},
+    {mode:'skill', chap:'第 04 章', q:'为了替代繁杂僵化的外挂 Skill，实战者提出哪两种更高阶的演进方向？', opts:[
+      '完全禁止在工作中使用大模型',
+      '一是用“实战中的长期记忆沉淀”让 AI 自己长记性；二是将 Skill 进化为沉淀组织标准的“企业专属判断力”',
+      '把 300 个 Skill 扩充到 3000 个',
+      '每天把所有历史对话全部清空归零'
+    ], ans:1, exp:'通用外挂会减少，但通过实战积累的“动态记忆沉淀”以及包含企业红线、行业隐性规则的“专属判断力”只会越来越值钱。'},
+    {mode:'skill', chap:'第 04 章', q:'在 AI 工具极速迭代的环境下，为什么讨论强调“AI 通识”的门槛其实极高？', opts:[
+      '因为 AI 通识就是要把所有软件图标背下来',
+      '因为 AI 通识意味着真正摸透大模型底层原理与能力边界，知道什么能交给 AI、什么必须人把关、产出对不对',
+      '因为只有数学博士才能注册大模型账号',
+      '因为 AI 通识只考英文词汇量'
+    ], ans:1, exp:'懂操作只是皮毛，真正理解模型运行机制（如自注意力等基本逻辑）并准确判断其能力与幻觉边界，才是极稀缺的 AI 通识素养。'},
+    {mode:'skill', chap:'第 01 章', q:'在选题洞察中，“低粉高赞（高赞粉比）”视频之所以极具研究与复刻参考价值，核心原因是什么？', opts:[
+      '因为粉丝少的账号一定买了违规刷量',
+      '因为这类作品不依赖博主自带粉丝基数，更能纯净反映平台算法偏好与大众真实痛点',
+      '因为粉丝少的账号画面一定更模糊',
+      '因为大 V 账号的内容完全没有学习价值'
+    ], ans:1, exp:'剥离了大号铁粉滤镜后，低粉账号依然能拿高赞，说明选题切口、开头钩子或内容结构本身精准踩中了算法推荐与用户痛点。'},
+
+    // edu (12-17)
+    {mode:'edu', chap:'第 05 章', q:'关于“AI 进校园”落地，公办学校与私立学校呈现出的典型生态差异及共同痛点是什么？', opts:[
+      '两者采购流程完全一样，只需发一套免费软件就行',
+      '痛点是“有资源没交付，有技术没渠道”；公办校审批审慎且重减负规范，私立校商业化程度高，在特色课与 430 课后服务场景溢价空间大',
+      '私立学校完全没有任何招生与营收压力',
+      '公办学校所有学科老师都已经 100% 熟练使用 AI 授课'
+    ], ans:1, exp:'认清公办与私立的生态差异，并用“高集成校园系统 + 师资培训 + 课后课程交付”打通闭环，远比单做基础讲座或单卖工具更有壁垒。'},
+    {mode:'edu', chap:'第 06 章', q:'为什么一线 AI 教育实践者果断拒绝“把教学软件上架应用商店”和“单纯卖学生工具账号”？', opts:[
+      '因为应用商店审核费高达一千万元',
+      '因为 AI 工具迭代极快，单卖工具很快过时、易引发售后风险且缺乏家长付费动机，必须死守“底层能力培养 + 教练式引导”护城河',
+      '因为学生没有平板电脑可以用',
+      '因为该软件完全无法在平板上运行'
+    ], ans:1, exp:'工具半年就变天，唯有把重心锚定在“教底层思维与自主学习力 + 教练式答疑交付”，才能穿越工具周期建立持久口碑。'},
+    {mode:'edu', chap:'第 07 章', q:'在 AI 时代“授人以渔”的教学实践中，家长、AI 与老师最理想的“黄金三角分工”是什么？', opts:[
+      '家长完全放手不管，AI 直接替孩子写完作业，老师只负责收学费',
+      '家长定方向并同步听课辅助，AI 负责全科即时拆解与答疑，老师通过限时答疑做教练式引导',
+      '禁止孩子接触任何 AI 工具，全部回到手抄课本',
+      '完全取消真人老师，让孩子独自关在纯机器 AI 自习室里学习'
+    ], ans:1, exp:'家长定方向破除认知断层、AI 当 24 小时全科外脑、老师做有温度的教练式引导，三者协同才能形成“思考→反馈→成长”的有效闭环。'},
+    {mode:'edu', chap:'第 07 章', q:'通过“切土豆丝大赛”的思想实验，教育实践者将抽象的“孩子缺乏自信”精准归因于什么？', opts:[
+      '孩子天生智商不够或性格自卑无药可救',
+      '根源在于对事情“结果确定性”没有把握；当 AI 与科学方法让孩子看清解题路径、提升把握度时，行动力就会觉醒',
+      '是因为家里没有买最贵的厨具',
+      '说明所有比赛都不应该设置奖励'
+    ], ans:1, exp:'精准剥离“不自信”与“自卑”：当孩子面对难题一头雾水时自然畏难；借助 AI 拆解步骤提升“结果确定性”，就能有效唤醒学习内驱力。'},
+    {mode:'edu', chap:'第 07 章', q:'引入教育学经典的“布鲁姆分类法”，AI 在教育中最具颠覆性的核心价值在于填补哪三大高阶能力空白？', opts:[
+      '死记硬背、机械抄写、重复刷题',
+      '分析、评估、创造',
+      '打字速度、背诵词典、默写公式',
+      '替代学生参加所有体育考试'
+    ], ans:1, exp:'传统教育大量时间耗在“记忆、理解、机械应用”三层低阶目标；AI 时代最大的教育杠杆，是解放人力全面奔向“分析、评估、创造”三大高阶认知。'},
+    {mode:'edu', chap:'第 07 章', q:'针对“AI 时代还要不要上大学”以及“开纯 AI 自习室靠谱吗”两个现实问题，现场讨论达成的理性共识是？', opts:[
+      '有了 AI 完全不用上大学，在家刷纯机器 AI 自习室就能成才',
+      '无论分数高低大学在社会资源、人际社交与阅历上仍是稳固“敲门砖”；而纯机器“AI 自习室”缺乏真人引导与社交，难以替代真实教育',
+      '考研必须不管目标盲目跟风考',
+      '外行只要买套软件就能直接拿孩子做教育实验'
+    ], ans:1, exp:'技术再强也替代不了真实的人际社交、社会资源网络与专业教育者的启发引导；教育容错率极低，必须保持敬畏与专业门槛。'}
+  ];
+
+  const CARDS = [
+    ['视频创作全链路工作台最核心的安全防线是什么？', '坚持“一键同步至各平台草稿箱，由人工终审并手动发布”，绝不碰违规全自动批量直发或高风险脚本——宁可牺牲部分自动化效率，也要死守账号安全与合规底线。'],
+    ['什么是视频自动化的“文字对齐”与“工具中立”设计原则？', '文字对齐是以文案脚本为统一锚点，同步口型、字幕与画面，破解 AI 视频音画脱节；工具中立指支持导出剪映工程、接入 MCP 与自由替换合规 API，不强制绑定封闭生态。'],
+    ['本地部署 AI 视频渲染的硬件底线与耗时真相是什么？', '6G 显存完全不够用，本地部署需 16G 显存起步，4K 渲染需 4070S 级主流显卡；生成 60 秒 1K 视频仍需 1–1.5 小时。切忌盲目囤卡，应先用轻量额度跑通闭环。'],
+    ['为什么说客户端做商业化时，“复杂技术壁垒有时反而是变现绊脚石”？', '普通用户与中小老板极易卡死在繁琐配置与 API 接入上。好的商业化产品必须把复杂性留在底层，给用户提供极简、直观、开箱即用的体验。'],
+    ['AI 时代，设计师和纯技能型岗位该如何破局转型？', 'AI 的审美上限取决于人类，纯画图与纯执行技能正被迅速稀释（懂市场的客服用 AI 产出可超纯美工）。活路是向懂转化的 UED、审美决策者、业务端或顶级手工艺转型。'],
+    ['怎么理解“大模型越强，外挂越少”与 AI Skill 的终局演进？', '囤积几百个静态 Skill 在多项目下极易边界混淆且会被底座模型逐步内化；未来通用外挂减少，取而代之的是“实战中的长期记忆沉淀”与沉淀行业标准的“企业专属判断力”。'],
+    ['公办学校与私立学校在 AI 进校落地上的核心差异是什么？', '核心痛点是“有资源没交付，有技术没渠道”。公办校审批审慎、重减负与规范；私立校商业化程度高，在特色课与 430 课后服务场景中具强溢价空间。'],
+    ['为什么 AI 教育机构宁可拒绝上架应用商店，也要死守“教能力而非教工具”？', 'AI 工具迭代极快，单卖软件或账号极易因过时引发售后风险且家长缺乏付费动机；唯有以软件为载体、以“底层自学能力 + 教练式引导”为交付核心，才能穿越周期。'],
+    ['AI 时代“授人以渔”的黄金三角分工是哪三个角色？', '① 家长定方向（并同步听课成为家庭教学辅助者）；② AI 当全科超级助教即时拆解答疑；③ 真人老师通过限时答疑做教练式引导，形成“思考→反馈→成长”闭环。'],
+    ['“切土豆丝大赛”思想实验揭示了孩子不自信的什么本质？', '剥离了“不自信”与“自卑”：孩子畏难往往是对事情的“结果确定性”没有把握。当 AI 辅助拆解把成功路径变得清晰可见、确定性提高时，学习内驱力便会觉醒。'],
+    ['用“布鲁姆分类法”一句话说清 AI 对传统教育的终极价值？', '布鲁姆六层为“记忆、理解、应用 → 分析、评估、创造”。AI 承接底层机械记忆检索，真正的教育杠杆在于填补传统学校在“分析、评估、创造”三大高阶认知上的空白。'],
+    ['在 AI 时代如何理性看待“上大学”和“纯机器 AI 自习室”？', '大学依然是获取优质社会资源、社交网络与人生阅历的稳固敲门砖（但考研需明确目标）；纯机器 AI 自习室缺乏真人思维启发与社交温度，无法替代专业人类教育。']
+  ];
+
+  // State
+  let state = {read:{}, answers:{}, mastered:{}};
+  try{
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if(saved && typeof saved === 'object'){
+      state.read = saved.read || {};
+      state.answers = saved.answers || {};
+      state.mastered = saved.mastered || {};
+    }
+  }catch(_){}
+  function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(_){} }
+
+  // Progress bar, backtop, scrollspy
+  const navLinks = Array.from(document.querySelectorAll('#toc a'));
+  const observedSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll(){
+    const h = document.documentElement;
+    const sc = h.scrollTop || document.body.scrollTop;
+    const max = Math.max(1, h.scrollHeight - h.clientHeight);
+    $('progress').style.width = Math.min(100, (sc / max) * 100) + '%';
+    $('backtop').classList.toggle('show', sc > 420);
+    let current = observedSections[0]?.id;
+    for(const sec of observedSections){
+      if(sec.getBoundingClientRect().top <= 140) current = sec.id;
+    }
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  $('backtop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  $('printBtn').addEventListener('click', () => window.print());
+
+  // Mobile Nav Drawer
+  const mobileNav = $('mobileNav');
+  mobileNav.innerHTML = $('toc').innerHTML + '<div style="margin:16px 8px 6px;font-size:12px;color:#7E90A0">湫天整理 · 微信号：qiushengi</div>';
+  const navBtn = $('navBtn');
+  navBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    navBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileNav.addEventListener('click', e => {
+    if(e.target.tagName === 'A'){
+      mobileNav.classList.remove('open');
+      navBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Reading checkboxes & stats
+  const checks = Array.from(document.querySelectorAll('.chapter-check'));
+  checks.forEach(cb => {
+    cb.checked = !!state.read[cb.dataset.chapter];
+    cb.addEventListener('change', () => {
+      state.read[cb.dataset.chapter] = cb.checked;
+      persist();
+      refreshStats();
+    });
+  });
+
+  function countCorrect(){
+    return QUESTIONS.reduce((acc, q, i) => acc + (state.answers[i] === q.ans ? 1 : 0), 0);
+  }
+  function getWrongIDs(){
+    return QUESTIONS.map((q, i) => (state.answers[i] !== undefined && state.answers[i] !== q.ans) ? i : -1).filter(i => i >= 0);
+  }
+  function refreshStats(){
+    const readDone = Object.values(state.read).filter(Boolean).length;
+    const answered = Object.keys(state.answers).length;
+    const mastered = Object.values(state.mastered).filter(Boolean).length;
+    $('statReading').textContent = readDone + ' / 8 章';
+    $('statQuiz').textContent = answered + ' / 18 题';
+    $('statFlash').textContent = mastered + ' / 12 张';
+    $('examScore').textContent = countCorrect() + ' / 18';
+    $('wrongCount').textContent = getWrongIDs().length + '题';
+  }
+
+  // Quick Search
+  const sInput = $('searchInput'), sRes = $('searchResult');
+  function runSearch(){
+    const q = sInput.value.trim().toLowerCase();
+    if(!q){ sRes.classList.remove('visible'); sRes.innerHTML = ''; return; }
+    const hits = [];
+    SECTIONS.forEach(item => {
+      const el = $(item.id);
+      const bodyText = el ? el.textContent.replace(/\s+/g, ' ') : '';
+      const hay = (item.title + ' ' + item.keys + ' ' + bodyText).toLowerCase();
+      if(hay.indexOf(q) >= 0){
+        const rawIdx = bodyText.toLowerCase().indexOf(q);
+        const snippet = rawIdx >= 0
+          ? '…' + bodyText.slice(Math.max(0, rawIdx - 24), rawIdx + 68) + '…'
+          : item.keys;
+        hits.push({id:item.id, title:item.title, snippet});
+      }
+    });
+    sRes.classList.add('visible');
+    if(!hits.length){
+      sRes.innerHTML = '<span style="padding:6px 8px">未找到包含“' + q.replace(/[<>&"]/g,'') + '”的段落，试试搜：草稿箱、16G、设计师、Skill、布鲁姆。</span>';
+      return;
+    }
+    sRes.innerHTML = hits.slice(0, 8).map(h =>
+      '<a href="#' + h.id + '"><strong>' + h.title + '</strong><span>' + h.snippet.replace(/[<>&]/g, '') + '</span></a>'
+    ).join('');
+  }
+  sInput.addEventListener('input', runSearch);
+  $('searchClear').addEventListener('click', () => { sInput.value = ''; runSearch(); sInput.focus(); });
+  sRes.addEventListener('click', e => { if(e.target.closest('a')) sRes.classList.remove('visible'); });
+
+  // Quiz Engine
+  let mode = 'video', ix = 0;
+  function currentList(){
+    if(mode === 'wrong') return getWrongIDs();
+    return QUESTIONS.map((q, i) => q.mode === mode ? i : -1).filter(i => i >= 0);
+  }
+  function setMode(m){
+    mode = m; ix = 0;
+    document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    renderQuiz();
+  }
+  function renderQuiz(){
+    const list = currentList();
+    const fb = $('quizFeedback');
+    fb.className = 'quiz-feedback';
+    fb.innerHTML = '';
+    if(!list.length){
+      $('quizKicker').textContent = mode === 'wrong' ? '错题回顾' : '测验';
+      $('quizQuestion').textContent = mode === 'wrong' ? '目前还没有错题！继续保持，或切换分栏刷完其他题目。' : '暂无题目。';
+      $('quizOptions').innerHTML = '';
+      $('quizPos').textContent = '0 / 0';
+      $('examBar').style.width = '100%';
+      $('quizPrev').disabled = true;
+      $('quizNext').disabled = true;
+      return;
+    }
+    ix = Math.max(0, Math.min(list.length - 1, ix));
+    const qIdx = list[ix];
+    const q = QUESTIONS[qIdx];
+    const picked = state.answers[qIdx];
+    const letters = ['A', 'B', 'C', 'D'];
+    $('quizKicker').textContent = q.chap + ' · 第 ' + (ix + 1) + ' / ' + list.length + ' 题';
+    $('quizQuestion').textContent = q.q;
+    $('quizPos').textContent = (ix + 1) + ' / ' + list.length;
+    $('examBar').style.width = (((ix + 1) / list.length) * 100) + '%';
+    $('quizPrev').disabled = ix === 0;
+    $('quizNext').disabled = ix === list.length - 1;
+
+    $('quizOptions').innerHTML = q.opts.map((text, optIdx) => {
+      let cls = 'quiz-option';
+      if(picked !== undefined){
+        if(optIdx === q.ans) cls += ' correct';
+        else if(optIdx === picked) cls += ' wrong';
+      }
+      return '<button type="button" class="' + cls + '" data-opt="' + optIdx + '"' + (picked !== undefined ? ' disabled' : '') + '>' +
+        '<span class="quiz-letter">' + letters[optIdx] + '</span><span>' + text + '</span></button>';
+    }).join('');
+
+    $('quizOptions').querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.answers[qIdx] = Number(btn.dataset.opt);
+        persist();
+        refreshStats();
+        renderQuiz();
+      });
+    });
+
+    if(picked !== undefined){
+      const ok = picked === q.ans;
+      fb.className = 'quiz-feedback visible ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = '<strong>' + (ok ? '✓ 回答正确！' : '✕ 再核对一下（正确答案：' + letters[q.ans] + '）') + '</strong>' +
+        q.exp + '<span class="source-line">对应位置：' + q.chap + '</span>';
+    }
+  }
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  $('quizPrev').addEventListener('click', () => { ix = Math.max(0, ix - 1); renderQuiz(); });
+  $('quizNext').addEventListener('click', () => { ix = Math.min(currentList().length - 1, ix + 1); renderQuiz(); });
+  $('quizReset').addEventListener('click', () => {
+    if(!window.confirm('确定清空本手册的全部答题记录吗？阅读进度、记忆卡与规划卡草稿不受影响。')) return;
+    state.answers = {};
+    persist();
+    refreshStats();
+    setMode('video');
+  });
+
+  // Flashcards Engine
+  let flashIndex = 0, flipped = false, onlyUnknown = false;
+  function visibleCards(){
+    const all = CARDS.map((_, i) => i);
+    return onlyUnknown ? all.filter(i => !state.mastered[i]) : all;
+  }
+  function renderFlash(){
+    const list = visibleCards();
+    const masteredCount = Object.values(state.mastered).filter(Boolean).length;
+    $('flashProgress').textContent = '已掌握 ' + masteredCount + ' / ' + CARDS.length + ' 张';
+    if(!list.length){
+      $('flashMeta').textContent = '本轮已完成';
+      $('flashFace').textContent = '全部掌握';
+      $('flashText').textContent = '12 张核心复述卡你已全部标记掌握！';
+      $('flashHint').textContent = '点右上角“查看全部卡片”可随时再次抽背';
+      $('flashFlip').classList.add('flipped');
+      $('flashMastered').disabled = true;
+      $('flashPrev').disabled = true;
+      $('flashNext').disabled = true;
+      return;
+    }
+    if(!list.includes(flashIndex)) flashIndex = list[0];
+    const pos = list.indexOf(flashIndex);
+    const card = CARDS[flashIndex];
+    $('flashMeta').textContent = '卡片 ' + (pos + 1) + ' / ' + list.length;
+    $('flashFace').textContent = flipped ? '背面 · 核心要点核对' : '正面 · 先尝试用自己的话复述';
+    $('flashText').textContent = flipped ? card[1] : card[0];
+    $('flashHint').textContent = flipped ? '再次点击翻回正面' : '先在心里讲一遍，再点击卡片翻面';
+    $('flashFlip').classList.toggle('flipped', flipped);
+    $('flashMastered').disabled = false;
+    $('flashMastered').textContent = state.mastered[flashIndex] ? '取消掌握标记' : '我能讲清这一张';
+    $('flashPrev').disabled = pos === 0;
+    $('flashNext').disabled = pos === list.length - 1;
+  }
+  function moveFlash(delta){
+    const list = visibleCards();
+    if(!list.length) return;
+    const pos = list.indexOf(flashIndex);
+    flashIndex = list[Math.min(list.length - 1, Math.max(0, pos + delta))];
+    flipped = false;
+    renderFlash();
+  }
+  $('flashFlip').addEventListener('click', () => { if(!visibleCards().length) return; flipped = !flipped; renderFlash(); });
+  $('flashPrev').addEventListener('click', () => moveFlash(-1));
+  $('flashNext').addEventListener('click', () => moveFlash(1));
+  $('flashMastered').addEventListener('click', () => {
+    state.mastered[flashIndex] = !state.mastered[flashIndex];
+    persist();
+    refreshStats();
+    flipped = false;
+    renderFlash();
+  });
+  $('flashUnknown').addEventListener('click', () => {
+    onlyUnknown = !onlyUnknown;
+    $('flashUnknown').textContent = onlyUnknown ? '查看全部卡片' : '只看未掌握';
+    flipped = false;
+    renderFlash();
+  });
+
+  // Workbench Engine
+  const wIds = ['w1','w2','w3','w4','w5','w6'];
+  const wLabels = [
+    '当前核心发力方向与真实痛点',
+    '工具选型与硬件成本核算（先轻后重）',
+    '草稿箱人工终审与质量把关节点',
+    'Skill 瘦身与核心判断力沉淀',
+    '团队 / 教学的高阶能力跃迁计划',
+    '合规底线与防坑核查项'
+  ];
+  let latestCard = '';
+  function getW(){ return wIds.map(id => $(id).value.trim()); }
+  function buildCard(){
+    const vals = getW();
+    const body = vals.map((v, i) => '## ' + (i + 1) + '. ' + wLabels[i] + '\n' + (v || '［待补充］') + '\n').join('\n');
+    return '# AI 深水区实战行动规划卡\n\n' +
+      '> 湫天整理（微信号：qiushengi）· 离线规划工作台生成。\n\n' +
+      body +
+      '\n## 执行前五项底线自检\n' +
+      '- [ ] 是否已坚持“草稿箱人工终审”，杜绝违规自动批量发布？\n' +
+      '- [ ] 是否先用轻量合规 API 跑通真实变现，避免盲目重金囤硬件？\n' +
+      '- [ ] 是否淘汰冗余外挂 Skill，专注沉淀长期记忆与行业判断力？\n' +
+      '- [ ] 教育或团队赋能是否锚定高阶能力（分析、评估、创造）而非短期过时工具？\n' +
+      '- [ ] 所有素材、爬虫边界、接口与工具采购是否均合法合规并经实机验证？\n';
+  }
+  $('makeCard').addEventListener('click', () => {
+    latestCard = buildCard();
+    $('cardResult').textContent = latestCard;
+    $('cardResult').classList.add('visible');
+    $('copyCard').disabled = false;
+    $('exportCard').disabled = false;
+  });
+  $('copyCard').addEventListener('click', async () => {
+    if(!latestCard) return;
+    let ok = false;
+    try{ if(navigator.clipboard?.writeText){ await navigator.clipboard.writeText(latestCard); ok = true; } }catch(_){}
+    if(!ok){
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = latestCard; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.append(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+      }catch(_){}
+    }
+    $('draftStatus').textContent = ok ? '实战规划卡已复制到剪贴板！' : '浏览器限制自动复制，请在下方文本框手动全选复制。';
+  });
+  $('exportCard').addEventListener('click', () => {
+    if(!latestCard) return;
+    const blob = new Blob(['\ufeff' + latestCard], {type:'text/markdown;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'AI深水区实战规划卡_湫天整理.md';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('saveDraft').addEventListener('click', () => {
+    try{
+      localStorage.setItem(KEY + '_draft', JSON.stringify(getW()));
+      $('draftStatus').textContent = '草稿已保存到当前浏览器（刷新不丢失）。';
+    }catch(_){
+      $('draftStatus').textContent = '当前环境限制本地存储，请生成后点击复制或导出 .md 文件。';
+    }
+  });
+  $('clearCard').addEventListener('click', () => {
+    if(!window.confirm('确定清空规划台的所有输入和本地草稿吗？')) return;
+    wIds.forEach(id => $(id).value = '');
+    latestCard = '';
+    $('cardResult').classList.remove('visible');
+    $('cardResult').textContent = '';
+    $('copyCard').disabled = true;
+    $('exportCard').disabled = true;
+    try{ localStorage.removeItem(KEY + '_draft'); }catch(_){}
+    $('draftStatus').textContent = '已清空规划台输入（不影响阅读与测验进度）。';
+  });
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY + '_draft') || 'null');
+    if(Array.isArray(d)) wIds.forEach((id, i) => { if(typeof d[i] === 'string') $(id).value = d[i]; });
+  }catch(_){}
+
+  refreshStats();
+  renderQuiz();
+  renderFlash();
+  onScroll();
+})();
+</script>
+</body>
+</html>
